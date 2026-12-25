@@ -1,10 +1,10 @@
 # Personal website
 
-Static site: no build step and no dependencies.
+Static site with no dependencies.
 
-- `index.html`: the whole site. Edit the text directly.
-- `cv.html`: source of `Gonzalo-Madrazo-CV.pdf`. After editing, print it to PDF (Letter, one page) from Chrome.
-- `img/`, `fonts/`: assets. Archivo is licensed under the SIL OFL (`fonts/OFL.txt`).
+- `build.py`: all the text. Edit it and run `python3 build.py` to rewrite the pages.
+- `style.css`: the look.
+- `photo.jpg`: optional square portrait. If present, the homepage shows it.
+- `cv.html`: source of `Gonzalo-Madrazo-CV.pdf`. Print it to PDF (Letter, one page) from Chrome.
 
-To view it locally, run `python3 -m http.server` in this folder. To publish it, serve this folder from any static host.
-
+Geist is licensed under the SIL OFL (`fonts/OFL.txt`).

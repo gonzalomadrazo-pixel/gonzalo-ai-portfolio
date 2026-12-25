@@ -4,245 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gonzalo Madrazo</title>
-<meta name="claude:search" content="Personal website of Gonzalo Madrazo, MBA student at Berkeley Haas. Has work stories written for interviewers, software projects with links to code, and a CV. Opens on a mountain race profile that marks each career stage. Also known as a portfolio or online resume.">
-<meta name="description" content="Gonzalo Madrazo, MBA candidate at Berkeley Haas. The stories, projects and numbers behind the CV.">
-<meta property="og:title" content="Gonzalo Madrazo">
-<meta property="og:description" content="The stories, projects and numbers behind the CV.">
-<style>
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light;--sky:#b9dff5;--far:#7fb2d3;--pine:#0f3d36;--ink:#0c2b27;--soft:#48615d;--tape:#ff2e7e;--link:#b8094f;--line:#cddbd8}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Archivo,Arial,sans-serif;overflow-x:clip}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--tape);outline-offset:3px;border-radius:2px}
-h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,46px);font-stretch:118%;font-weight:750;letter-spacing:-.015em}
-h3{font-size:clamp(22px,2.4vw,28px);font-stretch:108%;font-weight:700}
-p{margin:0 0 14px;max-width:66ch}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-section{padding:clamp(64px,9vw,112px) 0}
-.lead{font-size:20px;line-height:1.5;color:var(--soft);margin:18px 0 0}
-
-header{background:var(--sky);position:relative}
-nav{display:flex;flex-wrap:wrap;gap:4px 26px;padding-top:18px}
-nav a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}
-nav a:hover{text-decoration:underline}
-.intro{padding-top:clamp(28px,5vw,60px);position:relative;z-index:1}
-h1{font-size:clamp(44px,8.6vw,112px);font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:.94}
-.intro p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:44ch;margin-top:22px}
-.course{position:relative;height:clamp(300px,40vw,500px);margin-top:-30px}
-.course svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.far{fill:var(--far)}.near{fill:var(--pine)}
-.tape{fill:none;stroke:var(--tape);stroke-width:6;vector-effect:non-scaling-stroke}
-.ahead{stroke-dasharray:3 9}
-.course ol{list-style:none;margin:0;padding:0}
-.course li{position:absolute;left:var(--x);top:var(--y);border-left:2px solid var(--ink);height:84px;transform:translateY(-100%)}
-.course li a{display:block;background:#fff;color:var(--ink);text-decoration:none;padding:6px 12px 7px 10px;line-height:1.25;white-space:nowrap;font-size:15px}
-.course li a:hover{background:var(--tape);color:#000}
-.course b,.course span{display:block}
-.course li:nth-child(4){height:150px}
-.course li:nth-child(5){height:66px}
-.key{background:var(--pine);color:#d5e8e4;font-size:14px;margin:0;max-width:none;padding:0 0 18px}
-
-.index{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:40px}
-.index a{display:block;padding:15px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
-.index a:hover{color:var(--link);text-decoration:underline}
-.story{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px;padding:56px 0;border-top:1px solid var(--line)}
-.story:first-of-type{margin-top:64px}
-.fig{font-size:clamp(44px,6vw,76px);font-stretch:112%;font-weight:750;letter-spacing:-.04em;line-height:1;margin:0;font-variant-numeric:tabular-nums}
-.what{color:var(--soft);line-height:1.4;margin:10px 0 0;max-width:30ch}
-.where{font-weight:650;margin:22px 0 0;line-height:1.4}
-.story h3{margin-bottom:18px}
-.story p:last-child{margin-bottom:0}
-
-.projects{background:var(--sky)}
-.projects .lead{color:var(--ink)}
-.big{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 48px;align-items:center;margin-top:52px}
-.big img{width:100%;height:auto;display:block;border-radius:6px}
-.big.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.big.flip img{order:2}
-h3+p{margin-top:14px}
-.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0}
-.links a{font-weight:650;padding:8px 0;color:#94043e}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:64px}
-.bars{margin:20px 0;font-size:15px;line-height:1.3}
-.bars div{display:grid;grid-template-columns:142px 1fr 44px;gap:12px;align-items:center;padding:5px 0}
-.bars i{display:block;height:14px;background:var(--pine);width:var(--w)}
-.bars b{text-align:right;font-variant-numeric:tabular-nums}
-
-.cvhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:650;padding:13px 22px;border-radius:4px}
-.btn:hover{background:var(--link)}
-.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:6px 56px;padding:30px 0;border-top:1px solid var(--line)}
-.cvhead{margin-bottom:44px}
-.job .when{color:var(--soft);margin:0}
-.job h3{font-size:21px}
-.job .role{font-weight:600;margin:4px 0 10px}
-.job ul{margin:0;padding-left:18px}.job li{margin:6px 0;max-width:74ch}
-
-.outside{background:var(--pine);color:#fff}
-.outside a{color:#ffc0d7}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:44px}
-.trio p{color:#d5e8e4;margin-top:12px}
-footer{background:var(--pine);color:#fff;padding-bottom:64px}
-footer .wrap>div{border-top:1px solid #3d6b63;padding-top:56px}
-footer a{color:#fff}
-.mail{font-size:clamp(19px,3.8vw,42px);font-stretch:108%;font-weight:700;overflow-wrap:anywhere;margin:20px 0}
-
-@media(max-width:900px){
-.story,.job,.big,.big.flip,.pair,.trio{grid-template-columns:minmax(0,1fr)}
-.big.flip img{order:0}
-.course{height:auto;margin-top:0;background:var(--pine)}
-.course svg{position:static;height:230px;background:var(--sky)}
-.course ol{padding:4px clamp(18px,4vw,40px) 10px}
-.course li,.course li:nth-child(n){position:static;transform:none;height:auto;border:0;border-bottom:1px solid #3d6b63}
-.course li a{background:none;color:#fff;padding:12px 0;display:flex;justify-content:space-between;gap:16px;white-space:normal}
-}
-@media(prefers-reduced-motion:no-preference){
-.tape:not(.ahead){clip-path:inset(-20px 0);animation:run .9s ease-out both}
-@keyframes run{from{clip-path:inset(-20px 100% -20px 0)}}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<meta name="description" content="Gonzalo Madrazo, MBA student at Berkeley Haas. Work, stories and projects.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<div class="wrap">
-<nav aria-label="Sections"><a href="#stories">Stories</a><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#outside">Outside work</a><a href="#contact">Contact</a></nav>
-<div class="intro">
-<h1>Gonzalo Madrazo</h1>
-<p>I’m an MBA student at Berkeley Haas. Before that I helped restructure a climbing gym chain, financed agribusiness at Rabobank, and worked in consulting. This is the longer version of my CV.</p>
-</div>
-</div>
-<div class="course">
-<svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="far" d="M0.0 160.5 L4.2 158.0 L8.3 155.7 L12.5 153.7 L16.7 152.1 L20.8 150.9 L25.0 150.1 L29.2 149.8 L33.3 150.1 L37.5 150.7 L41.7 151.9 L45.8 153.4 L50.0 155.2 L54.2 157.3 L58.3 159.5 L62.5 161.9 L66.7 164.1 L70.8 166.3 L75.0 168.3 L79.2 170.0 L83.3 171.3 L87.5 172.3 L91.7 172.9 L95.8 173.1 L100.0 172.9 L104.2 172.4 L108.3 171.6 L112.5 170.5 L116.7 169.2 L120.8 167.9 L125.0 166.5 L129.2 165.2 L133.3 164.0 L137.5 163.1 L141.7 162.4 L145.8 162.0 L150.0 161.9 L154.2 162.1 L158.3 162.5 L162.5 163.3 L166.7 164.2 L170.8 165.3 L175.0 166.4 L179.2 167.5 L183.3 168.5 L187.5 169.3 L191.7 169.9 L195.8 170.1 L200.0 170.0 L204.2 169.4 L208.3 168.4 L212.5 167.0 L216.7 165.2 L220.8 163.0 L225.0 160.4 L229.2 157.7 L233.3 154.7 L237.5 151.7 L241.7 148.7 L245.8 145.8 L250.0 143.2 L254.2 140.7 L258.3 138.7 L262.5 137.0 L266.7 135.8 L270.8 135.0 L275.0 134.7 L279.2 134.8 L283.3 135.3 L287.5 136.1 L291.7 137.3 L295.8 138.6 L300.0 140.1 L304.2 141.6 L308.3 143.1 L312.5 144.4 L316.7 145.6 L320.8 146.7 L325.0 147.4 L329.2 148.0 L333.3 148.3 L337.5 148.4 L341.7 148.3 L345.8 148.1 L350.0 147.9 L354.2 147.7 L358.3 147.6 L362.5 147.7 L366.7 148.1 L370.8 148.8 L375.0 149.9 L379.2 151.5 L383.3 153.6 L387.5 156.2 L391.7 159.3 L395.8 162.9 L400.0 166.9 L404.2 171.3 L408.3 175.9 L412.5 180.8 L416.7 185.8 L420.8 190.8 L425.0 195.7 L429.2 200.5 L433.3 205.0 L437.5 209.2 L441.7 213.1 L445.8 216.6 L450.0 219.7 L454.2 222.5 L458.3 224.8 L462.5 226.8 L466.7 228.6 L470.8 230.2 L475.0 231.6 L479.2 233.0 L483.3 234.4 L487.5 235.9 L491.7 237.6 L495.8 239.5 L500.0 241.6 L504.2 244.0 L508.3 246.7 L512.5 249.7 L516.7 252.9 L520.8 256.3 L525.0 259.8 L529.2 263.3 L533.3 266.9 L537.5 270.2 L541.7 273.4 L545.8 276.3 L550.0 278.9 L554.2 281.0 L558.3 282.6 L562.5 283.8 L566.7 284.5 L570.8 284.6 L575.0 284.3 L579.2 283.6 L583.3 282.6 L587.5 281.3 L591.7 279.8 L595.8 278.2 L600.0 276.5 L604.2 275.0 L608.3 273.7 L612.5 272.5 L616.7 271.7 L620.8 271.3 L625.0 271.1 L629.2 271.4 L633.3 272.0 L637.5 273.0 L641.7 274.2 L645.8 275.6 L650.0 277.2 L654.2 278.9 L658.3 280.6 L662.5 282.1 L666.7 283.6 L670.8 284.8 L675.0 285.7 L679.2 286.4 L683.3 286.7 L687.5 286.7 L691.7 286.4 L695.8 285.9 L700.0 285.2 L704.2 284.3 L708.3 283.4 L712.5 282.5 L716.7 281.8 L720.8 281.2 L725.0 280.9 L729.2 280.9 L733.3 281.3 L737.5 282.2 L741.7 283.5 L745.8 285.3 L750.0 287.6 L754.2 290.2 L758.3 293.2 L762.5 296.5 L766.7 300.0 L770.8 303.6 L775.0 307.2 L779.2 310.8 L783.3 314.2 L787.5 317.3 L791.7 320.2 L795.8 322.7 L800.0 324.9 L804.2 326.6 L808.3 327.9 L812.5 328.8 L816.7 329.3 L820.8 329.5 L825.0 329.5 L829.2 329.3 L833.3 329.0 L837.5 328.7 L841.7 328.5 L845.8 328.3 L850.0 328.4 L854.2 328.6 L858.3 329.2 L862.5 329.9 L866.7 330.9 L870.8 332.2 L875.0 333.6 L879.2 335.1 L883.3 336.7 L887.5 338.3 L891.7 339.7 L895.8 340.9 L900.0 341.8 L904.2 342.4 L908.3 342.5 L912.5 342.1 L916.7 341.3 L920.8 339.9 L925.0 337.9 L929.2 335.5 L933.3 332.5 L937.5 329.2 L941.7 325.5 L945.8 321.6 L950.0 317.5 L954.2 313.3 L958.3 309.2 L962.5 305.1 L966.7 301.2 L970.8 297.6 L975.0 294.2 L979.2 291.2 L983.3 288.5 L987.5 286.2 L991.7 284.1 L995.8 282.4 L1000.0 280.8 L1000 400 L0 400Z"/><path class="near" d="M0.0 319.2 L4.2 315.2 L8.3 311.9 L12.5 309.6 L16.7 308.6 L20.8 308.9 L25.0 310.2 L29.2 312.2 L33.3 314.4 L37.5 316.3 L41.7 317.7 L45.8 318.1 L50.0 317.8 L54.2 316.8 L58.3 315.5 L62.5 314.1 L66.7 313.1 L70.8 312.7 L75.0 312.9 L79.2 313.5 L83.3 314.4 L87.5 315.2 L91.7 315.4 L95.8 314.6 L100.0 312.9 L104.2 310.0 L108.3 306.3 L112.5 302.1 L116.7 298.0 L120.8 294.3 L125.0 291.5 L129.2 289.9 L133.3 289.5 L137.5 290.2 L141.7 291.8 L145.8 293.8 L150.0 295.8 L154.2 297.4 L158.3 298.5 L162.5 299.1 L166.7 299.4 L170.8 299.5 L175.0 299.9 L179.2 300.8 L183.3 302.5 L187.5 305.1 L191.7 308.3 L195.8 311.9 L200.0 315.4 L204.2 318.3 L208.3 320.2 L212.5 320.9 L216.7 320.1 L220.8 318.0 L225.0 315.0 L229.2 311.4 L233.3 307.7 L237.5 304.4 L241.7 301.6 L245.8 299.6 L250.0 298.3 L254.2 297.4 L258.3 296.6 L262.5 295.5 L266.7 294.0 L270.8 291.7 L275.0 288.8 L279.2 285.5 L283.3 282.2 L287.5 279.1 L291.7 276.8 L295.8 275.5 L300.0 275.3 L304.2 276.2 L308.3 277.8 L312.5 279.7 L316.7 281.5 L320.8 282.7 L325.0 282.8 L329.2 281.9 L333.3 279.7 L337.5 276.7 L341.7 273.1 L345.8 269.2 L350.0 265.6 L354.2 262.5 L358.3 260.0 L362.5 258.0 L366.7 256.2 L370.8 254.5 L375.0 252.3 L379.2 249.5 L383.3 245.8 L387.5 241.4 L391.7 236.4 L395.8 231.4 L400.0 226.6 L404.2 222.7 L408.3 219.9 L412.5 218.5 L416.7 218.5 L420.8 219.8 L425.0 221.9 L429.2 224.4 L433.3 226.8 L437.5 228.9 L441.7 230.2 L445.8 230.9 L450.0 231.1 L454.2 231.0 L458.3 231.0 L462.5 231.4 L466.7 232.4 L470.8 234.1 L475.0 236.4 L479.2 238.9 L483.3 241.2 L487.5 243.0 L491.7 243.8 L495.8 243.5 L500.0 241.9 L504.2 239.3 L508.3 236.0 L512.5 232.5 L516.7 229.2 L520.8 226.7 L525.0 225.1 L529.2 224.5 L533.3 224.9 L537.5 226.0 L541.7 227.4 L545.8 228.7 L550.0 229.6 L554.2 229.9 L558.3 229.5 L562.5 228.6 L566.7 227.6 L570.8 226.7 L575.0 226.4 L579.2 226.8 L583.3 228.0 L587.5 229.9 L591.7 232.1 L595.8 234.3 L600.0 235.9 L604.2 236.6 L608.3 235.9 L612.5 233.9 L616.7 230.4 L620.8 225.9 L625.0 220.8 L629.2 215.4 L633.3 210.2 L637.5 205.6 L641.7 201.7 L645.8 198.4 L650.0 195.5 L654.2 192.7 L658.3 189.7 L662.5 186.2 L666.7 182.1 L670.8 177.4 L675.0 172.3 L679.2 167.1 L683.3 162.4 L687.5 158.6 L691.7 155.9 L695.8 154.5 L700.0 154.4 L704.2 155.4 L708.3 156.9 L712.5 158.6 L716.7 159.9 L720.8 160.5 L725.0 160.2 L729.2 158.9 L733.3 157.0 L737.5 154.5 L741.7 152.1 L745.8 149.9 L750.0 148.3 L754.2 147.5 L758.3 147.2 L762.5 147.2 L766.7 147.3 L770.8 147.0 L775.0 146.1 L779.2 144.3 L783.3 141.7 L787.5 138.4 L791.7 134.9 L795.8 131.7 L800.0 129.1 L804.2 127.6 L808.3 127.4 L812.5 128.5 L816.7 130.9 L820.8 134.1 L825.0 137.6 L829.2 141.2 L833.3 144.3 L837.5 146.7 L841.7 148.4 L845.8 149.5 L850.0 150.2 L854.2 151.0 L858.3 152.0 L862.5 153.6 L866.7 155.7 L870.8 158.3 L875.0 161.1 L879.2 163.5 L883.3 165.3 L887.5 165.9 L891.7 165.2 L895.8 163.1 L900.0 159.7 L904.2 155.3 L908.3 150.4 L912.5 145.5 L916.7 141.1 L920.8 137.4 L925.0 134.5 L929.2 132.4 L933.3 131.0 L937.5 129.7 L941.7 128.3 L945.8 126.4 L950.0 123.8 L954.2 120.7 L958.3 117.0 L962.5 113.2 L966.7 109.7 L970.8 106.7 L975.0 104.6 L979.2 103.5 L983.3 103.2 L987.5 103.5 L991.7 104.0 L995.8 104.2 L1000.0 103.6 L1000 400 L0 400Z"/><path class="tape" d="M0.0 319.2 L3.1 316.2 L6.3 313.4 L9.4 311.2 L12.6 309.6 L15.7 308.7 L18.9 308.6 L22.0 309.2 L25.2 310.3 L28.3 311.8 L31.5 313.4 L34.6 315.1 L37.8 316.4 L40.9 317.5 L44.1 318.0 L47.2 318.1 L50.4 317.8 L53.5 317.0 L56.7 316.0 L59.8 315.0 L63.0 314.0 L66.1 313.2 L69.3 312.8 L72.4 312.7 L75.5 312.9 L78.7 313.4 L81.8 314.1 L85.0 314.8 L88.1 315.2 L91.3 315.4 L94.4 315.0 L97.6 314.0 L100.7 312.4 L103.9 310.3 L107.0 307.6 L110.2 304.5 L113.3 301.3 L116.5 298.1 L119.6 295.3 L122.8 292.8 L125.9 291.0 L129.1 289.9 L132.2 289.5 L135.4 289.7 L138.5 290.6 L141.7 291.8 L144.8 293.3 L147.9 294.8 L151.1 296.2 L154.2 297.4 L157.4 298.3 L160.5 298.9 L163.7 299.2 L166.8 299.4 L170.0 299.4 L173.1 299.6 L176.3 300.1 L179.4 300.9 L182.6 302.2 L185.7 303.9 L188.9 306.1 L192.0 308.6 L195.2 311.3 L198.3 314.0 L201.5 316.5 L204.6 318.6 L207.8 320.0 L210.9 320.8 L214.1 320.7 L217.2 319.9 L220.4 318.3 L223.5 316.2 L226.6 313.6 L229.8 310.9 L232.9 308.1 L236.1 305.4 L239.2 303.1 L242.4 301.2 L245.5 299.7 L248.7 298.6 L251.8 297.8 L255.0 297.2 L258.1 296.6 L261.3 295.9 L264.4 294.9 L267.6 293.5 L270.7 291.8 L273.9 289.7 L277.0 287.3 L280.2 284.7 L283.3 282.2 L286.5 279.8 L289.6 277.8 L292.8 276.3 L295.9 275.5 L299.0 275.3 L302.2 275.6 L305.3 276.6 L308.5 277.8 L311.6 279.3 L314.8 280.8 L317.9 281.9 L321.1 282.7 L324.2 282.9 L327.4 282.4 L330.5 281.3 L333.7 279.5 L336.8 277.2 L340.0 274.6 L343.1 271.7 L346.3 268.9 L349.4 266.1 L352.6 263.7 L355.7 261.5 L358.9 259.7 L362.0 258.2 L365.2 256.9 L368.3 255.6 L371.4 254.2 L374.6 252.5 L377.7 250.5 L380.9 248.0 L384.0 245.1 L387.2 241.7 L390.3 238.1 L393.5 234.2 L396.6 230.4 L399.8 226.8 L402.9 223.7 L406.1 221.2 L409.2 219.5 L412.4 218.5 L415.5 218.4 L418.7 219.0 L421.8 220.2 L425.0 221.9 L428.1 223.7 L431.3 225.6 L434.4 227.4 L437.6 228.9 L440.7 230.0"/><path class="tape" d="M440.7 230.0 L441.7 230.3 L442.8 230.5 L443.8 230.7 L444.8 230.8 L445.8 230.9 L446.9 231.0 L447.9 231.1 L448.9 231.1 L450.0 231.1 L451.0 231.1 L452.0 231.1 L453.0 231.0 L454.1 231.0 L455.1 231.0 L456.1 231.0 L457.2 231.0 L458.2 231.0 L459.2 231.1 L460.2 231.1 L461.3 231.2 L462.3 231.4 L463.3 231.6 L464.3 231.8 L465.4 232.1 L466.4 232.4 L467.4 232.7 L468.5 233.1 L469.5 233.5 L470.5 234.0 L471.5 234.5 L472.6 235.0 L473.6 235.6 L474.6 236.2 L475.7 236.8 L476.7 237.4 L477.7 238.0 L478.7 238.6 L479.8 239.2 L480.8 239.8 L481.8 240.4 L482.9 241.0 L483.9 241.5 L484.9 242.0 L485.9 242.4 L487.0 242.8 L488.0 243.1 L489.0 243.4 L490.0 243.6 L491.1 243.8 L492.1 243.8 L493.1 243.8 L494.2 243.7 L495.2 243.6 L496.2 243.4 L497.2 243.1 L498.3 242.7 L499.3 242.2 L500.3 241.7 L501.4 241.1 L502.4 240.5 L503.4 239.8 L504.4 239.1 L505.5 238.3 L506.5 237.5 L507.5 236.7 L508.6 235.8 L509.6 235.0 L510.6 234.1 L511.6 233.2 L512.7 232.4 L513.7 231.5 L514.7 230.7 L515.8 229.9 L516.8 229.2 L517.8 228.5 L518.8 227.8 L519.9 227.2 L520.9 226.6 L521.9 226.2 L522.9 225.7 L524.0 225.4 L525.0 225.1 L526.0 224.8 L527.1 224.7 L528.1 224.6 L529.1 224.5 L530.1 224.6 L531.2 224.6 L532.2 224.8 L533.2 224.9 L534.3 225.1 L535.3 225.4 L536.3 225.7 L537.3 226.0 L538.4 226.3 L539.4 226.7 L540.4 227.0 L541.5 227.4 L542.5 227.7 L543.5 228.0 L544.5 228.4 L545.6 228.7 L546.6 228.9 L547.6 229.2 L548.6 229.4 L549.7 229.6 L550.7 229.7 L551.7 229.8 L552.8 229.8 L553.8 229.9 L554.8 229.8 L555.8 229.8 L556.9 229.7 L557.9 229.5 L558.9 229.4 L560.0 229.2 L561.0 229.0 L562.0 228.7 L563.0 228.5 L564.1 228.2 L565.1 228.0 L566.1 227.7 L567.2 227.5 L568.2 227.2 L569.2 227.0 L570.2 226.8 L571.3 226.7 L572.3 226.5 L573.3 226.5 L574.4 226.4 L575.4 226.4 L576.4 226.4 L577.4 226.5 L578.5 226.7 L579.5 226.8 L580.5 227.1 L581.5 227.4 L582.6 227.7 L583.6 228.1 L584.6 228.5"/><path class="tape" d="M584.6 228.5 L585.5 228.9 L586.3 229.3 L587.2 229.7 L588.0 230.1 L588.9 230.6 L589.7 231.0 L590.5 231.5 L591.4 232.0 L592.2 232.4 L593.1 232.9 L593.9 233.3 L594.8 233.8 L595.6 234.2 L596.5 234.6 L597.3 235.0 L598.2 235.3 L599.0 235.6 L599.8 235.9 L600.7 236.1 L601.5 236.3 L602.4 236.5 L603.2 236.6 L604.1 236.6 L604.9 236.6 L605.8 236.5 L606.6 236.4 L607.5 236.2 L608.3 236.0 L609.1 235.6 L610.0 235.3 L610.8 234.9 L611.7 234.4 L612.5 233.8 L613.4 233.3 L614.2 232.6 L615.1 231.9 L615.9 231.1 L616.7 230.4 L617.6 229.5 L618.4 228.6 L619.3 227.7 L620.1 226.7 L621.0 225.8 L621.8 224.7 L622.7 223.7 L623.5 222.7 L624.4 221.6 L625.2 220.5 L626.0 219.4 L626.9 218.3 L627.7 217.2 L628.6 216.1 L629.4 215.1 L630.3 214.0 L631.1 212.9 L632.0 211.9 L632.8 210.9 L633.7 209.9 L634.5 208.9 L635.3 207.9 L636.2 207.0 L637.0 206.1 L637.9 205.2 L638.7 204.4 L639.6 203.6 L640.4 202.8 L641.3 202.0 L642.1 201.3 L642.9 200.6 L643.8 199.9 L644.6 199.3 L645.5 198.6 L646.3 198.0 L647.2 197.4 L648.0 196.8 L648.9 196.2 L649.7 195.7 L650.6 195.1 L651.4 194.6 L652.2 194.0 L653.1 193.4 L653.9 192.9 L654.8 192.3 L655.6 191.7 L656.5 191.1 L657.3 190.5 L658.2 189.8 L659.0 189.2 L659.8 188.5 L660.7 187.8 L661.5 187.1 L662.4 186.3 L663.2 185.5 L664.1 184.7 L664.9 183.9 L665.8 183.0 L666.6 182.1 L667.5 181.2 L668.3 180.3 L669.1 179.3 L670.0 178.3 L670.8 177.3 L671.7 176.3 L672.5 175.3 L673.4 174.3 L674.2 173.2 L675.1 172.2 L675.9 171.1 L676.8 170.1 L677.6 169.0 L678.4 168.0 L679.3 167.0 L680.1 166.0 L681.0 165.0 L681.8 164.1 L682.7 163.1 L683.5 162.3 L684.4 161.4 L685.2 160.6 L686.0 159.8 L686.9 159.1 L687.7 158.4 L688.6 157.8 L689.4 157.2 L690.3 156.7 L691.1 156.2 L692.0 155.8 L692.8 155.4 L693.7 155.1 L694.5 154.8 L695.3 154.6 L696.2 154.5 L697.0 154.4 L697.9 154.4 L698.7 154.4 L699.6 154.4 L700.4 154.5 L701.3 154.6 L702.1 154.8 L703.0 155.0"/><path class="tape" d="M720.5 160.5 L721.2 160.5 L721.8 160.5 L722.5 160.5 L723.1 160.4 L723.8 160.4 L724.5 160.3 L725.1 160.2 L725.8 160.0 L726.4 159.9 L727.1 159.7 L727.8 159.5 L728.4 159.2 L729.1 159.0 L729.8 158.7 L730.4 158.4 L731.1 158.1 L731.7 157.8 L732.4 157.4 L733.1 157.1 L733.7 156.7 L734.4 156.4 L735.1 156.0 L735.7 155.6 L736.4 155.2 L737.0 154.8 L737.7 154.4 L738.4 154.0 L739.0 153.6 L739.7 153.2 L740.4 152.8 L741.0 152.4 L741.7 152.1 L742.3 151.7 L743.0 151.3 L743.7 151.0 L744.3 150.6 L745.0 150.3 L745.7 150.0 L746.3 149.7 L747.0 149.4 L747.6 149.2 L748.3 148.9 L749.0 148.7 L749.6 148.5 L750.3 148.3 L751.0 148.1 L751.6 147.9 L752.3 147.8 L752.9 147.7 L753.6 147.5 L754.3 147.4 L754.9 147.4 L755.6 147.3 L756.2 147.2 L756.9 147.2 L757.6 147.2 L758.2 147.2 L758.9 147.2 L759.6 147.2 L760.2 147.2 L760.9 147.2 L761.5 147.2 L762.2 147.2 L762.9 147.2 L763.5 147.3 L764.2 147.3 L764.9 147.3 L765.5 147.3 L766.2 147.3 L766.8 147.3 L767.5 147.3 L768.2 147.3 L768.8 147.2 L769.5 147.2 L770.2 147.1 L770.8 147.0 L771.5 146.9 L772.1 146.8 L772.8 146.7 L773.5 146.5 L774.1 146.3 L774.8 146.1 L775.5 145.9 L776.1 145.7 L776.8 145.4 L777.4 145.1 L778.1 144.8 L778.8 144.5 L779.4 144.1 L780.1 143.8 L780.7 143.4 L781.4 143.0 L782.1 142.5 L782.7 142.1 L783.4 141.6 L784.1 141.1 L784.7 140.6 L785.4 140.1 L786.0 139.6 L786.7 139.1 L787.4 138.5 L788.0 138.0 L788.7 137.4 L789.4 136.9 L790.0 136.3 L790.7 135.8 L791.3 135.2 L792.0 134.7 L792.7 134.1 L793.3 133.6 L794.0 133.0 L794.7 132.5 L795.3 132.0 L796.0 131.6 L796.6 131.1 L797.3 130.6 L798.0 130.2 L798.6 129.8 L799.3 129.4 L800.0 129.1 L800.6 128.8 L801.3 128.5 L801.9 128.2 L802.6 128.0 L803.3 127.8 L803.9 127.6 L804.6 127.5 L805.2 127.4 L805.9 127.3 L806.6 127.3 L807.2 127.3 L807.9 127.3 L808.6 127.4 L809.2 127.5 L809.9 127.7 L810.5 127.8 L811.2 128.0 L811.9 128.3 L812.5 128.5 L813.2 128.9"/><path class="tape" d="M813.5 129.0 L814.5 129.5 L815.5 130.1 L816.5 130.8 L817.5 131.5 L818.6 132.2 L819.6 133.0 L820.6 133.9 L821.6 134.7 L822.6 135.6 L823.6 136.5 L824.7 137.3 L825.7 138.2 L826.7 139.1 L827.7 140.0 L828.7 140.8 L829.7 141.6 L830.7 142.4 L831.8 143.2 L832.8 143.9 L833.8 144.6 L834.8 145.2 L835.8 145.8 L836.8 146.4 L837.9 146.9 L838.9 147.3 L839.9 147.8 L840.9 148.1 L841.9 148.5 L842.9 148.8 L844.0 149.1 L845.0 149.3 L846.0 149.5 L847.0 149.7 L848.0 149.9 L849.0 150.1 L850.1 150.2 L851.1 150.4 L852.1 150.6 L853.1 150.8 L854.1 151.0"/><path class="tape ahead" d="M854.1 151.0 L855.9 151.4 L857.8 151.9 L859.6 152.4 L861.4 153.1 L863.2 153.9 L865.1 154.8 L866.9 155.9 L868.7 157.0 L870.5 158.1 L872.4 159.3 L874.2 160.5 L876.0 161.7 L877.8 162.8 L879.6 163.8 L881.5 164.6 L883.3 165.3 L885.1 165.7 L886.9 165.9 L888.8 165.9 L890.6 165.5 L892.4 164.9 L894.2 164.1 L896.1 162.9 L897.9 161.6 L899.7 160.0 L901.5 158.2 L903.4 156.2 L905.2 154.2 L907.0 152.0 L908.8 149.8 L910.6 147.7 L912.5 145.6 L914.3 143.5 L916.1 141.6 L917.9 139.8 L919.8 138.2 L921.6 136.8 L923.4 135.5 L925.2 134.4 L927.1 133.4 L928.9 132.6 L930.7 131.8 L932.5 131.2 L934.4 130.6 L936.2 130.1 L938.0 129.5 L939.8 128.9 L941.6 128.3 L943.5 127.5 L945.3 126.6 L947.1 125.7 L948.9 124.5 L950.8 123.3 L952.6 121.9 L954.4 120.5 L956.2 118.9 L958.1 117.3 L959.9 115.6 L961.7 114.0 L963.5 112.3 L965.4 110.8 L967.2 109.3 L969.0 107.9 L970.8 106.7 L972.6 105.7 L974.5 104.8 L976.3 104.2 L978.1 103.7 L979.9 103.4 L981.8 103.2 L983.6 103.2 L985.4 103.3 L987.2 103.5 L989.1 103.7 L990.9 103.9 L992.7 104.1 L994.5 104.2 L996.4 104.2 L998.2 104.0 L1000.0 103.6"/></svg>
-<ol aria-label="Career stages"><li style="--x:1.20%;--y:77.46%"><a href="#cv"><b>Tecnológico de Monterrey</b><span>2018 to 2022</span></a></li><li style="--x:44.07%;--y:57.49%"><a href="#us-entry"><b>NPNA, consulting</b><span>2022 to 2024</span></a></li><li style="--x:58.46%;--y:57.13%"><a href="#syndicated-loan"><b>Rabobank</b><span>2024 to 2025</span></a></li><li style="--x:72.05%;--y:40.12%"><a href="#restructuring"><b>Adamanta</b><span>2025 to 2026</span></a></li><li style="--x:81.35%;--y:32.25%"><a href="#cv"><b>Berkeley Haas</b><span>2026 to 2028</span></a></li></ol>
-</div>
-<div class="key"><div class="wrap">Left to right is time, to scale. Height is not. The dotted stretch is still ahead.</div></div>
-</header>
-
 <main>
-<section id="stories"><div class="wrap">
-<h2>Stories to ask me about</h2>
-<p class="lead">If you are preparing an interview, start with the question you want answered.</p>
-<ul class="index">
-<li><a href="#restructuring">Leading a hard change</a></li>
-<li><a href="#operating-system">Building software people use every day</a></li>
-<li><a href="#pricing">Moving a number that matters</a></li>
-<li><a href="#funding">Raising money creatively</a></li>
-<li><a href="#syndicated-loan">Running a large transaction</a></li>
-<li><a href="#us-entry">Sizing an unfamiliar market</a></li>
-<li><a href="#kompas">Starting something from zero</a></li>
+<h1>Gonzalo Madrazo</h1>
+<p class="bio">I’m an MBA student at Berkeley Haas. Before that I was Chief of Staff and Interim CRO at Adamanta, a climbing gym chain, and worked in investment banking at Rabobank and in consulting.</p>
+<p class="links"><a href="Gonzalo-Madrazo-CV.pdf">CV</a><a href="https://github.com/gonzalomadrazo-pixel">GitHub</a><a href="mailto:gonzalomadrazo@berkeley.edu">gonzalomadrazo@berkeley.edu</a></p>
+<h2>Stories</h2>
+<ul class="list">
+<li><a href="restructuring.html">Restructuring a company that outgrew its structure</a></li>
+<li><a href="operating-system.html">Building the software 150 people use every day</a></li>
+<li><a href="pricing.html">Cutting churn from 8% to 6%</a></li>
+<li><a href="funding.html">Raising growth capital without collateral</a></li>
+<li><a href="syndicated-loan.html">Executing a $150M syndicated loan</a></li>
+<li><a href="us-entry.html">Taking a Mexican healthcare company into the US</a></li>
+<li><a href="kompas.html">Starting a mountain bike school</a></li>
 </ul>
-
-<article class="story" id="restructuring">
-<div><p class="fig">2.4x</p><p class="what">run-rate EBITDA in 11 months</p><p class="where">Adamanta<br>Chief of Staff to the CEO and Interim CRO</p></div>
-<div><h3>Restructuring a company that had outgrown its structure</h3>
-<p>Adamanta is a leading indoor climbing chain in Latin America, with 8 locations in 2 countries and more than 40,000 visits a month. It began as a passion project among friends, and it had grown faster than the way it was run. I was recruited to lead the restructuring alongside the CEO.</p>
-<p>We redesigned the organization from the ground up. That meant changes in the leadership team, a new COO, and a workforce 30% smaller. It also meant building functions the company did not have: HR, treasury, marketing and business intelligence.</p>
-<p>The other half was making expectations clear. I built a performance system from scratch, with weekly OKRs, KPIs and feedback specific to each role, from the front desk to the C-suite. It gives each employee a performance history to develop from.</p></div>
-</article>
-
-<article class="story" id="operating-system">
-<div><p class="fig">150+</p><p class="what">people using the system every day</p><p class="where">Adamanta<br>Architect and builder</p></div>
-<div><h3>Building the company’s operating system without being an engineer</h3>
-<p>Running 8 climbing gyms means managing people, safety, purchasing and the finances of each facility. That work needed to live in one place.</p>
-<p>I designed and deployed a custom platform using Claude Code, Lovable, GitHub and Supabase. It brought HR, safety compliance, procurement and facility-level financial modeling together across all 8 locations.</p>
-<p>The real system is private. I built a <a href="#adamanta-ops">public demo with fictional data</a> so you can see how the pieces connect.</p></div>
-</article>
-
-<article class="story" id="pricing">
-<div><p class="fig">8% to 6%</p><p class="what">monthly member churn</p><p class="where">Adamanta<br>Interim CRO</p></div>
-<div><h3>Repricing memberships so people stay longer</h3>
-<p>In a gym, growth leaks out through churn. I redesigned pricing and commitment terms across every membership and product line, with retention as the goal.</p>
-<p>Monthly churn fell from 8% to 6%, and member lifetime value rose 33%. The two figures agree with each other: at 8% churn a member stays 12.5 months on average, and at 6% almost 17. That is a third more, before any change in price or margin.</p></div>
-</article>
-
-<article class="story" id="funding">
-<div><p class="fig">$0</p><p class="what">in collateral pledged on the first draw</p><p class="where">Adamanta<br>Chief of Staff to the CEO</p></div>
-<div><h3>Funding growth from the memberships themselves</h3>
-<p>Opening gyms takes capital up front, while the cash comes back monthly. I structured a vehicle around that mismatch: a trust, administered by a bank, that receives membership collections and directs them to debt service.</p>
-<p>Investors can fund successive draws, each sized to committed capital spending. We closed the first draw unsecured, with no company assets pledged.</p>
-<p>I also recruited a three-member advisory council to guide scaling and capital allocation, separate from the board.</p></div>
-</article>
-
-<article class="story" id="syndicated-loan">
-<div><p class="fig">$150M</p><p class="what">syndicated loan for a leading animal protein company</p><p class="where">Rabobank<br>Corporate and Investment Banking Analyst</p></div>
-<div><h3>Refinancing a protein producer so it could acquire</h3>
-<p>I covered eight agribusiness companies in Mexico, a portfolio of more than $350M in lending, derivatives and commodity limits across animal protein, consumer foods, beverages and sugar.</p>
-<p>For one leading animal protein company, I led the financial analysis, credit applications and legal coordination on a $150M syndicated loan. It was the client’s most significant refinancing, and it freed capital for acquisitions.</p>
-<p>I also worked on a $100M syndication to expand a producer’s facilities, which took me through due diligence visits at major hog operations, and on two $50M financings for the US subsidiary of a Mexican sugar company.</p></div>
-</article>
-
-<article class="story" id="us-entry">
-<div><p class="fig">280+</p><p class="what">competitors mapped by zip code</p><p class="where">NPNA, formerly Nepanoa<br>Consulting Associate</p></div>
-<div><h3>Taking a Mexican healthcare company into the US</h3>
-<p>The client was entering the US in 2024 and needed to know where to open and how to operate. I analyzed more than 280 competitors at zip-code level, then built the operating model: staffing, locations, service delivery and pricing.</p>
-<p>Two other projects asked the same kind of question. For a US sports start-up, I sized the market for college athletes’ name, image and likeness rights, built the investor materials and managed investor communications through a $25M Series A. For a major Mexican bank, I developed the commercial strategy for a $300M near-shoring opportunity. The bank entered the US the following year.</p></div>
-</article>
-
-<article class="story" id="kompas">
-<div><p class="fig">150+</p><p class="what">participants in the program</p><p class="where">Kompas Bike School<br>Founder, 2021 to 2022</p></div>
-<div><h3>Starting Mexico City’s first after-school mountain biking program</h3>
-<p>I raced mountain bikes, and Mexico City had no after-school program for the sport. While still in college, I founded one. Kompas Bike School went on to have more than 150 participants.</p></div>
-</article>
-</div></section>
-
-<section class="projects" id="projects"><div class="wrap">
-<h2>Projects you can open</h2>
-<p class="lead">I build with AI tools, then test where the result breaks. The code is on <a href="https://github.com/gonzalomadrazo-pixel" style="color:#94043e">GitHub</a>.</p>
-
-<div class="big" id="adamanta-ops">
-<img src="img/adamanta-ops.jpg" width="1920" height="1200" alt="Home screen of the Adamanta Ops demo, with areas for members, walls and safety, people, purchasing and management">
-<div><h3>Adamanta Ops, public demo</h3>
-<p>An operations suite for a climbing gym chain, in Spanish and English. Low stock becomes a purchase requisition, then an order, then a payable. An incident opens a maintenance job, and closing the job closes the incident.</p>
-<p>All data is fictional, and the brand is used with permission.</p>
-<p class="links"><a href="https://gonzalomadrazo-pixel.github.io/adamanta-ops/?lang=en">Open the demo</a><a href="https://github.com/gonzalomadrazo-pixel/adamanta-ops">See the code</a></p></div>
-</div>
-
-<div class="big flip">
-<img src="img/wiki-graph.jpg" width="1000" height="915" loading="lazy" alt="Graph of linked notes on Warren Buffett, Howard Marks, Charlie Munger, Nick Sleep and François Rochon">
-<div><h3>Personal investing wiki</h3>
-<p>A study assistant for my notes on five investors, from Buffett to Nick Sleep. It answers with citations to the original passage, and is designed to say “insufficient evidence” when the notes don’t support an answer.</p>
-<p>It runs offline on my laptop with a small local model.</p>
-<p class="links"><a href="https://github.com/gonzalomadrazo-pixel/personal-wiki">See the code</a></p></div>
-</div>
-
-<div class="pair">
-<div><h3>What 100,050 Spotify reviews say</h3>
-<p>A pipeline that classifies Google Play reviews and recommends where product effort should go. It used a local model, so API spend was $0. I checked it against 50 hand-labeled reviews, and it is better at some things than others:</p>
-<div class="bars" role="img" aria-label="Agreement with human labels: intent 80%, severity 70%, topic 50%"><div><span>Intent</span><i style="--w:80%"></i><b>80%</b></div><div><span>Severity</span><i style="--w:70%"></i><b>70%</b></div><div><span>Topic</span><i style="--w:50%"></i><b>50%</b></div></div>
-<p class="links"><a href="https://spotify-review-insights-beta.vercel.app">Open the dashboard</a><a href="https://github.com/gonzalomadrazo-pixel/spotify-review-pipeline">See the code</a></p></div>
-<div><h3>A tiny language model, trained from scratch</h3>
-<p>I trained a small nanoGPT model to see what it really learns. Scores on 48 fixed questions rose, but control tests showed that part of the gain on negation was word frequency, not understanding.</p>
-<div class="bars" role="img" aria-label="Correct answers out of 48: untrained 9, trained 20, with expanded data 27"><div><span>Before training</span><i style="--w:18.75%"></i><b>9</b></div><div><span>After training</span><i style="--w:41.7%"></i><b>20</b></div><div><span>With more data</span><i style="--w:56.25%"></i><b>27</b></div></div>
-<p class="links"><a href="https://gonzalomadrazo-pixel.github.io/custom-llm-project/dashboard.html">Try the model</a><a href="https://github.com/gonzalomadrazo-pixel/custom-llm-project">See the code</a></p></div>
-</div>
-</div></section>
-
-<section id="cv"><div class="wrap">
-<div class="cvhead"><h2>CV</h2><!--pdf--><a class="btn" href="Gonzalo-Madrazo-CV.pdf">Open CV as PDF</a><!--/pdf--></div>
-<div class="job"><p class="when">Aug 2026 to May 2028</p><div><h3>UC Berkeley, Haas School of Business</h3><p class="role">Master of Business Administration</p><ul><li>Leadership member of the Entrepreneurship Through Acquisition Club, and member of the Investment Club</li><li>Golub Capital Board Fellow for the San Francisco Bicycle Coalition</li></ul></div></div>
-<div class="job"><p class="when">Sep 2025 to Jul 2026</p><div><h3>Adamanta</h3><p class="role">Chief of Staff to the CEO and Interim CRO, Mexico City</p><ul><li>Led the restructuring across revenue, operations, strategy, finance and organizational design</li><li>Grew run-rate EBITDA 2.4x in 11 months and member lifetime value 33%</li><li>Built the operating platform, the performance system and a capital-raising vehicle</li></ul></div></div>
-<div class="job"><p class="when">May 2024 to Jun 2025</p><div><h3>Rabobank</h3><p class="role">Corporate and Investment Banking Client Coverage Analyst, Mexico City</p><ul><li>Managed an eight-company agribusiness portfolio worth more than $350M</li><li>Executed syndicated loans of $150M and $100M, and two $50M financings</li></ul></div></div>
-<div class="job"><p class="when">Oct 2022 to May 2024</p><div><h3>NPNA, formerly Nepanoa</h3><p class="role">Consulting Associate, Mexico City</p><ul><li>US market entry for a healthcare company, a $25M Series A for a sports start-up, and near-shoring strategy for a major bank</li></ul></div></div>
-<div class="job"><p class="when">Aug 2018 to Dec 2022</p><div><h3>Tecnológico de Monterrey</h3><p class="role">B.A. in Financial Management, Mexico City</p><ul><li>Semesters at the University of British Columbia and Monash University; summer programs at King’s College London and UBC</li></ul></div></div>
-</div></section>
-</main>
-
-<section class="outside" id="outside"><div class="wrap">
+<h2>Projects</h2>
+<ul class="list">
+<li><div><a href="https://gonzalomadrazo-pixel.github.io/adamanta-ops/?lang=en">Adamanta Ops</a><br><span>Operations software for a gym chain, demo with fictional data</span></div></li>
+<li><div><a href="https://spotify-review-insights-beta.vercel.app">Spotify reviews</a><br><span>What 100,050 app reviews say to a product team</span></div></li>
+<li><div><a href="https://github.com/gonzalomadrazo-pixel/personal-wiki">Investing wiki</a><br><span>Answers from my notes, with citations, fully offline</span></div></li>
+<li><div><a href="https://gonzalomadrazo-pixel.github.io/custom-llm-project/dashboard.html">Tiny language model</a><br><span>Trained from scratch to see what it really learns</span></div></li>
+</ul>
+<h2>Experience</h2>
+<ul class="list">
+<li class="job"><div>Berkeley Haas<br><span>MBA</span></div><span>2026–28</span></li>
+<li class="job"><div>Adamanta<br><span>Chief of Staff, Interim CRO</span></div><span>2025–26</span></li>
+<li class="job"><div>Rabobank<br><span>Corporate and Investment Banking</span></div><span>2024–25</span></li>
+<li class="job"><div>NPNA<br><span>Consulting</span></div><span>2022–24</span></li>
+<li class="job"><div>Tec de Monterrey<br><span>B.A. Financial Management</span></div><span>2018–22</span></li>
+</ul>
 <h2>Outside work</h2>
-<div class="trio">
-<div><h3>Mountain biking</h3><p>Qualified for the 2019 Enduro World Series. Three national wins and six podiums between 2017 and 2021.</p></div>
-<div><h3>Trail running</h3><p>29th of 405 at Tepec Trail, Golden Trail World Series, in 2025.</p></div>
-<div><h3>Comer y Crecer</h3><p>Board member since 2024 of an NGO that serves more than 2,000 children a day. I recruited 12 people into leadership and manage financial operations across 11 locations.</p></div>
-</div>
-</div></section>
-
-<footer id="contact"><div class="wrap"><div>
-<h2>Let’s talk</h2>
-<p class="mail"><a href="mailto:gonzalomadrazo@berkeley.edu">gonzalomadrazo@berkeley.edu</a></p>
-<p>Berkeley, California. I work in Spanish and English. <a href="https://github.com/gonzalomadrazo-pixel">GitHub</a></p>
-</div></div></footer>
+<p>I’m on the board of Comer y Crecer, an NGO that serves more than 2,000 children a day in Mexico. I also mountain bike and run trails.</p>
+</main>
 </body>
 </html>
