@@ -1,14 +1,16 @@
 """Writes index.html and one page per story. Edit the text below, then run: python3 build.py"""
 from pathlib import Path
+import visuals as v
 HERE = Path(__file__).parent
 MAIL = "gonzalomadrazo@berkeley.edu"
 GITHUB = "https://github.com/gonzalomadrazo-pixel"
 CV = "Gonzalo-Madrazo-CV.pdf"
 
-RECORD = [("2.4x", "run-rate EBITDA in 11 months at Adamanta"),
-          ("$350M+", "agribusiness portfolio managed at Rabobank"),
-          ("150+", "people using the software I built, every day"),
-          ("33%", "increase in member lifetime value at Adamanta")]
+# story slug: graphic, tile color
+LOOK = {"restructuring": (v.ebitda, "green"), "pricing": (v.churn, "sky"), "funding": (v.flow, "mint"),
+        "syndicated-loan": (v.loans, "yellow"), "us-entry": (v.dots, "coral"),
+        "operating-system": ('<img src="img/ops-demo.jpg" alt="Home screen of the public demo">', "sky"),
+        "kompas": ('<p class="shout">150+<span>participants</span></p>', "green")}
 
 # slug, organization, title, summary, role, years, (figure, what it is), paragraphs
 STORIES = [
@@ -65,7 +67,7 @@ JOBS = [("Berkeley Haas", "2026 to 2028", "Master of Business Administration", "
  ("NPNA", "2022 to 2024", "Consulting Associate", "US market entry, fundraising and growth strategy for companies in Mexico and the US."),
  ("Tecnológico de Monterrey", "2018 to 2022", "B.A. in Financial Management", "Semesters at the University of British Columbia and Monash University.")]
 PROJECTS = [
- ("ops-demo", "Adamanta Ops", "Operations software for a climbing gym chain. A working demo with fictional data.", "https://gonzalomadrazo-pixel.github.io/adamanta-ops/?lang=en"),
+ ("ops-walls", "Adamanta Ops", "Operations software for a climbing gym chain. A working demo with fictional data.", "https://gonzalomadrazo-pixel.github.io/adamanta-ops/?lang=en"),
  ("spotify", "What 100,050 Spotify reviews say", "A pipeline that reads app reviews and recommends where product effort should go.", "https://spotify-review-insights-beta.vercel.app"),
  ("wiki", "Personal investing wiki", "Answers questions from my notes on Buffett, Marks, Munger and others, with citations.", GITHUB + "/personal-wiki"),
  ("language-model", "A tiny language model", "Trained from scratch to see what a model really learns, and what only looks like learning.", "https://gonzalomadrazo-pixel.github.io/custom-llm-project/dashboard.html")]
@@ -73,10 +75,13 @@ OUTSIDE = [("Comer y Crecer", "Board member since 2024 of an NGO that serves mor
  ("Mountain biking", "Qualified for the 2019 Enduro World Series. Three national wins and six podiums."),
  ("Trail running", "29th of 405 at Tepec Trail, Golden Trail World Series, in 2025.")]
 
-NAV = f"""<nav class="wrap"><a class="name" href="index.html">Gonzalo Madrazo</a><div><a href="index.html#stories">Stories</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div></nav>"""
-CONTACT = f"""<footer class="dark" id="contact"><div class="wrap contact"><h2>Let’s talk</h2>
+SPANS = {"Berkeley Haas": (2026.6, 2028.4), "Adamanta": (2025.7, 2026.55), "Rabobank": (2024.35, 2025.5), "NPNA": (2022.8, 2024.35), "Tecnológico de Monterrey": (2018.6, 2023)}
+COLORS = ["coral", "green", "yellow", "sky", "mint"]
+NAV = """<nav class="wrap"><a class="name" href="index.html">Gonzalo Madrazo</a><div><a href="index.html#stories">Stories</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div></nav>"""
+CONTACT = f"""<footer class="wrap" id="contact"><div class="tile coral end"><div><h2>Let’s talk</h2>
 <p class="mail"><a href="mailto:{MAIL}">{MAIL}</a></p>
-<p><a href="{CV}">CV (PDF)</a> &nbsp; <a href="{GITHUB}">GitHub</a></p></div></footer>"""
+<p class="bt"><a class="btn" href="{CV}">Read my CV</a><a class="btn alt" href="{GITHUB}">GitHub</a></p></div><img src="img/portrait.webp" alt=""></div></footer>"""
+SITE = "https://gonzalomadrazo-pixel.github.io/gonzalo-ai-portfolio/"
 
 def page(title, body):
     return f"""<!DOCTYPE html>
@@ -86,6 +91,9 @@ def page(title, body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="Gonzalo Madrazo, MBA student at Berkeley Haas. Work, stories and projects.">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="MBA student at Berkeley Haas. Work, stories and projects.">
+<meta property="og:image" content="{SITE}img/photo.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -94,44 +102,53 @@ def page(title, body):
 </html>
 """
 
+def card(s):
+    art, color = LOOK[s[0]]
+    big = " big" if s[0] == "operating-system" else ""
+    return f'<a class="tile card {color}{big}" href="{s[0]}.html"><div class="art">{art}</div><div class="cap"><small>{s[1]}</small><h3>{s[2]}</h3><p>{s[3]}</p></div></a>'
+
 def home():
-    photo = '<img class="photo" src="photo.jpg" alt="Gonzalo Madrazo">' if (HERE / "photo.jpg").exists() else ""
-    record = "".join(f'<div><div class="num">{a}</div><p>{b}</p></div>' for a, b in RECORD)
-    stories = "\n".join(f'<a class="item" href="{s[0]}.html"><small>{s[1]}</small><h3>{s[2]}</h3><p>{s[3]}</p></a>' for s in STORIES)
-    jobs = "\n".join(f'<div class="job"><h3>{a}</h3><span>{b}</span><b>{c}</b><p>{d}</p></div>' for a, b, c, d in JOBS)
-    projects = "\n".join(f'<a href="{u}"><img src="img/{i}.jpg" alt="" loading="lazy"><h3>{t}</h3><p>{d}</p></a>' for i, t, d, u in PROJECTS)
-    outside = "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in OUTSIDE)
-    return f"""<header class="dark top">{NAV}
-<div class="wrap hero"><div><h1>I help companies grow into their next stage</h1>
-<p>I’m Gonzalo, an MBA student at Berkeley Haas from Mexico. I’ve restructured a climbing gym chain, financed agribusiness at Rabobank, and built the software a company runs on.</p>
-<div class="btns"><a class="btn" href="{CV}">Read my CV</a><a class="btn alt" href="#stories">See the stories</a></div></div>{photo}</div></header>
-<div class="sand"><div class="wrap record">{record}</div></div>
-<section class="band" id="stories"><div class="wrap"><div class="head"><h2>Stories behind the CV</h2><p>What the situation was, what I did, and how it turned out.</p></div>
-<div class="stories">
+    order = sorted(STORIES, key=lambda s: s[0] != "operating-system")
+    stories = "\n".join(card(s) for s in order)
+    def job(i, j):
+        a, b = SPANS[j[0]]
+        return f'<div class="job"><div><h3>{j[0]}</h3><b>{j[2]}</b><p>{j[3]}</p></div><div class="track"><span class="{COLORS[i]}" style="left:{(a-2018)/10.5*100:.1f}%;width:{(b-a)/10.5*100:.1f}%"></span><em style="{f"right:{(1-(b-2018)/10.5)*100:.1f}%" if a > 2025 else f"left:{(a-2018)/10.5*100:.1f}%"}">{j[1]}</em></div></div>'
+    jobs = "\n".join(job(i, j) for i, j in enumerate(JOBS))
+    projects = "\n".join(f'<a class="proj" href="{u}"><img src="img/{i}.jpg" alt="Screenshot of {t}" loading="lazy"><h3>{t}</h3><p>{d}</p></a>' for i, t, d, u in PROJECTS)
+    outside = "".join(f'<div class="tile {c}"><h3>{a}</h3><p>{b}</p></div>' for (a, b), c in zip(OUTSIDE, ["green", "yellow", "sky"]))
+    return f"""<header>{NAV}
+<div class="wrap wall"><div class="tile yellow who"><h1>Hi, I’m Gonzalo. I fix, finance and build companies.</h1><p class="bt"><a class="btn" href="{CV}">Read my CV</a><a class="btn alt" href="#stories">See the stories</a></p></div>
+<div class="tile face"><img src="img/photo.jpg" alt="Gonzalo Madrazo"></div>
+<a class="tile wine num" href="restructuring.html"><strong>2.4x</strong>run-rate EBITDA in 11 months at Adamanta</a>
+<a class="tile shot" href="operating-system.html"><img src="img/ops-demo.jpg" alt="The software I built for Adamanta, shown as a public demo"></a>
+<a class="tile sky num" href="syndicated-loan.html"><strong>$350M+</strong>agribusiness portfolio managed at Rabobank</a></div></header>
+<p class="wrap intro">I restructured a climbing gym chain, financed agribusiness at Rabobank, and built the software a company runs on. Now I’m an MBA student at Berkeley Haas, originally from Mexico.</p>
+<section class="wrap" id="stories"><h2>Stories behind the CV</h2>
+<div class="cards">
 {stories}
-</div></div></section>
-<section class="band sand" id="experience"><div class="wrap split"><h2>Experience</h2><div>
+</div></section>
+<section class="wrap" id="experience"><h2>Experience</h2>
 {jobs}
-</div></div></section>
-<section class="band" id="projects"><div class="wrap"><div class="head"><h2>Things I’ve built</h2><p>I build with AI tools and test where they break. All of these are open to explore.</p></div>
+</section>
+<section class="wrap" id="projects"><h2>Things I’ve built</h2>
 <div class="projects">
 {projects}
-</div></div></section>
-<section class="band dark" id="outside"><div class="wrap"><div class="head"><h2>Outside work</h2></div><div class="trio">{outside}</div></div></section>
-{CONTACT.replace('contact"><h2>', 'contact" style="border-top:1px solid #4a6482"><h2>')}"""
+</div></section>
+<section class="wrap" id="outside"><h2>Outside work</h2><div class="trio">{outside}</div></section>
+{CONTACT}"""
 
 def story(i):
     slug, org, title, _, role, years, (fig, what), paras = STORIES[i]
-    n = STORIES[(i + 1) % len(STORIES)]
+    art, color = LOOK[slug]
     text = "\n".join(f"<p>{p}</p>" for p in paras)
-    return f"""<header class="dark top">{NAV}
-<div class="wrap title"><small>{org}</small><h1>{title}</h1></div></header>
-<main class="band"><div class="wrap split">
-<dl class="facts"><dt>Result</dt><dd><span class="num">{fig}</span>{what}</dd><dt>Role</dt><dd>{role}</dd><dt>When</dt><dd>{years}</dd></dl>
+    return f"""<header>{NAV}
+<div class="wrap lead"><div class="tile yellow"><small>{org}</small><h1>{title}</h1></div><div class="tile art {"coral" if color == "yellow" else color}">{art}</div></div></header>
+<main class="wrap split">
+<dl class="facts"><dt>Result</dt><dd><strong>{fig}</strong>{what}</dd><dt>Role</dt><dd>{role}</dd><dt>When</dt><dd>{years}</dd></dl>
 <div class="body">
 {text}
-</div></div></main>
-<div class="sand"><div class="wrap"><a class="item" style="border:0" href="{n[0]}.html"><small>Next story</small><h3>{n[2]}</h3><p>{n[3]}</p></a></div></div>
+</div></main>
+<section class="wrap next"><h2>Next story</h2><div class="cards one">{card(STORIES[(i + 1) % len(STORIES)]).replace(" big", "").replace('tile card', 'tile card big')}</div></section>
 {CONTACT}"""
 
 if __name__ == "__main__":
