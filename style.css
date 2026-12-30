@@ -133,7 +133,7 @@ nav{padding-block:12px}.main{flex-wrap:wrap}
 .text{gap:20px}
 .text,.facts,.chapter{grid-template-columns:minmax(0,1fr)}
 .line{grid-template-columns:1fr auto;gap:2px 16px}.line span{grid-row:2;grid-column:1/-1}
-.scene,.stage .scene{height:700px}.scene:after{background:linear-gradient(0deg,rgb(15 9 8/.88),transparent 52%)}.scene.alta:after{background:linear-gradient(0deg,rgb(15 9 8/.88),transparent 46%)}.scene .wrap{padding-bottom:76px}.scene p{font-size:18px}
+.scene,.stage .scene{height:700px}.scene.tuck-in,.stage .scene.tuck-in{height:760px}.scene:after{background:linear-gradient(0deg,rgb(15 9 8/.88),transparent 52%)}.scene.alta:after{background:linear-gradient(0deg,rgb(15 9 8/.88),transparent 46%)}.scene .wrap{padding-bottom:76px}.scene p{font-size:18px}
 .body{font-size:19px}
 .time li{padding-left:30px}.time .nums{grid-template-columns:minmax(0,1fr);gap:16px}
 .chapter{gap:18px}
