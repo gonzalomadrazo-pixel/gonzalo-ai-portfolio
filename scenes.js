@@ -391,40 +391,46 @@ function ops() {
   };
 }
 
-/* Tuck-in: ten companies go through two questions. Some stop, some wait for a lower price, three join the group. */
+/* Tuck-in: the books of ten companies add up to one P&L. Then the switch of one more purchase is turned on. All numbers are the demo's own. */
 function roll() {
   const GREEN = [140, 196, 150], STOP = [236, 104, 92], BLUE = [150, 182, 226];
-  // name, where it stops (0 not a good company, 1 the price, 2 it joins), why, and the same for a phone. These are the demo's own answers.
-  const list = [['Vent City', 1, 'Yes, at 5.2x instead of 5.5x', 'At 5.2x'], ['Shingle Ladies', 0, 'Sales fell 55% in one year', 'Sales fell 55%'], ['Watt’s Up Electric', 1, 'Yes, at 4.8x instead of 5.0x', 'At 4.8x'], ['Drain Gang', 0, 'The license leaves with the owner', 'License leaves'], ['Cool Story Air', 2], ['Fan Club Heating', 2], ['Flush Hour', 2], ['Duct and Cover', 1, 'Yes, at 6.0x instead of 6.8x', 'At 6.0x'], ['Plank You Very Much', 0, 'One customer is 41% of sales', 'One big client'], ['Drip Happens', 1, 'Yes, at 3.7x instead of 4.8x', 'At 3.7x']];
-  const T = 17, from = i => .7 + i * .75, SPEED = 3.4;
+  // sales of November 2026. The last group row is what's left after costs.
+  const list = [['Chill Bill’s Air', 1348503], ['Hot Mess Heating', 816414], ['Fan Favorites', 708056], ['Airs & Graces', 549936], ['Heat Wave Goodbye', 457564], ['Pipe Dreams', 839558], ['Plumb Crazy', 801931], ['Leak Week', 632326], ['Sink or Swim', 540555], ['Drain or Shine', 440139]];
+  const INTER = 53000, COSTS = 6229829, next = [['EBITDA in 2027', 15051447, 16493000], ['Debt at the end of 2027', 19707360, 23798208]];
+  const T = 17, from = i => .6 + i * .5, FLY = 1.1, full = n => Math.round(n).toLocaleString('en-US'), short = n => '$' + (n / 1e6).toFixed(1) + 'M';
   return (g, w, h, t) => {
-    const A = area(w, h), big = A.wide, roomy = A.w > 640, u = t % T, out = ease(u * 3) * ease((T - u) * 2), fs = big ? 17 : 12.5, top = A.y + (big ? 74 : 44), bottom = A.y + A.h - (big ? 112 : 78), step = (bottom - top) / list.length;
-    const x0 = A.x + (big ? 172 : 122), gate = [A.x + A.w * (big ? .4 : .47), A.x + A.w * (big ? .6 : .65)], R = big ? clamp(step, 30, 42) : 21, G = [A.x + A.w - R - (big ? 14 : 4), top + step * 5.5], pace = (G[0] - x0) / SPEED;
-    glow(g, G[0] - A.w * .3, G[1], A.h * .8, [44, 84, 150], .3);
-    const line = (a, b, c, al, width) => { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.strokeStyle = rgb(c, al); g.lineWidth = width; g.stroke(); };
-    const heads = roomy ? ['Ten companies for sale', 'Is it a good one?', 'Is the price right?'] : ['Ten for sale', 'Good one?', 'Price?'];
-    heads.forEach((s, k) => text(g, s, k ? gate[k - 1] : A.x, A.y + 12, big ? 16 : 12.5, BLUE, 1, false, k ? 'center' : 'left'));
-    gate.forEach((x, k) => { line([x, top - (big ? 26 : 12)], [x, top], CREAM, .28, 1.2); list.forEach(([, end], i) => { if (!k || end) line([x, top + step * i], [x, top + step * (i + 1)], CREAM, .28, 1.2); }); });
-    let joined = 0;
-    list.forEach(([name, end, why, brief], i) => {
-      const y = top + step * (i + .5), v = u - from(i), stop = end < 2 ? gate[end] - (big ? 14 : 9) : G[0], x = Math.min(stop, x0 + Math.max(0, v) * pace), there = x >= stop, c = there ? [STOP, GOLD, GREEN][end] : CREAM, last = ease((v - (stop - x0) / pace) * 3);
-      text(g, name, A.x, y + fs * .33, fs, blend(CREAM, c, last), out * (there && end < 2 ? .75 : 1), false, 'left');
-      if (v <= 0) { dot(g, x0, y, big ? 5 : 3.5, CREAM, .5 * out); return; }
-      // the last stretch bends towards the group
-      const at = X => { const k = clamp((X - gate[1]) / (G[0] - gate[1])); return [X, mix(y, G[1], ease(k))]; };
-      g.beginPath(); for (let k = 0; k <= 40; k++) { const p = at(mix(x0, x, k / 40)); g[k ? 'lineTo' : 'moveTo'](...p); } g.strokeStyle = rgb(end === 2 && there ? GREEN : c, (there ? .6 : .4) * out); g.lineWidth = end === 2 ? 2.2 : 1.4; g.stroke();
-      if (end === 2 && there) joined += last; else { const p = at(x); glow(g, ...p, big ? 20 : 12, c, .5 * out); dot(g, ...p, big ? 6.5 : 4.5, c, out); }
-      if (end < 2) text(g, roomy ? why : brief, gate[end] + (big ? 14 : 7), y + fs * .33, big ? 15.5 : 12, c, last * out, false, 'left');
+    const A = area(w, h), big = A.wide, roomy = A.w > 640, u = t % T, out = ease(u * 3) * ease((T - u) * 2), fs = roomy ? 17 : big ? 14 : 12.5, right = A.x + A.w, top = A.y + (big ? 40 : 28), bottom = A.y + A.h - (big ? 168 : 118), step = (bottom - top) / list.length;
+    const x0 = A.x + (roomy ? 250 : big ? 128 : 116), px = A.x + A.w * (roomy ? .53 : .47), mid = (top + bottom) / 2, gap = Math.min(step * 1.7, big ? 52 : 34);
+    glow(g, px, mid, A.h * .8, [44, 84, 150], .3);
+    text(g, roomy ? 'Sales by company, November 2026' : 'Ten companies', A.x, A.y + 12, big ? 16 : 12.5, BLUE, 1, false, 'left');
+    text(g, roomy ? 'The group, in one P&L' : 'One P&L', px + (big ? 24 : 14), A.y + 12, big ? 16 : 12.5, BLUE, 1, false, 'left');
+    let sum = 0;
+    const join = [px, mid - gap * 2];
+    list.forEach(([name, n], i) => {
+      const y = top + step * (i + .5), v = clamp((u - from(i)) / FLY), a = [x0 + 12, y];
+      sum += n * ease((v - .85) * 7);
+      text(g, name, A.x, y + fs * .33, fs, CREAM, out * (v > 0 ? 1 : .55), false, 'left');
+      if (roomy) text(g, full(n), x0, y + fs * .33, fs, SAND, out * (v > 0 ? 1 : .55), false, 'right');
+      wire(g, a, join, CREAM, .13 * out); if (v <= 0) return;
+      const end = ease(v); g.beginPath(); for (let k = 0; k <= 30; k++) { const p = along(a, join, end * k / 30); g[k ? 'lineTo' : 'moveTo'](...p); } g.strokeStyle = rgb(GREEN, .5 * out); g.lineWidth = 1.5; g.stroke();
+      if (v < 1) { const p = along(a, join, end); glow(g, ...p, big ? 18 : 11, GREEN, .5 * out); dot(g, ...p, big ? 5 : 3.5, GREEN, out); }
     });
-    // the group, which grows with each one that joins
-    const r = R * (.7 + .1 * joined); glow(g, ...G, r * 2.4, joined ? GREEN : BLUE, .35); dot(g, ...G, r, blend([52, 84, 138], [70, 122, 92], joined / 3), 1); g.beginPath(); g.arc(...G, r, 0, TAU); g.strokeStyle = rgb(CREAM, .8); g.lineWidth = 1.5; g.stroke();
-    text(g, 'Group', G[0], G[1] + (big ? 6 : 4), big ? 17 : 12, CREAM, 1);
-    // what a share is worth in 2029, from the demo
-    const all = ease((u - 11.2) * 1.4) * out, y = A.y + A.h - (big ? 66 : 48), lx = A.x + (big ? 172 : 122), bw = A.x + A.w - lx - (big ? 76 : 54), H = big ? 16 : 11;
-    text(g, big ? 'What a share is worth in 2029' : 'A share in 2029', A.x, y - (big ? 14 : 10), big ? 15 : 12.5, BLUE, 1, false, 'left');
-    [['Buying nothing', 62.39, SAND, 1], ['Buying these three', 74.02, GREEN, all]].forEach(([s, n, c, a], k) => {
-      const Y = y + k * (big ? 30 : 22) + (big ? 4 : 2); text(g, s, A.x, Y + H * .82, fs, CREAM, .35 + .65 * a, false, 'left'); g.fillStyle = rgb(CREAM, .1); g.fillRect(lx, Y, bw, H); g.fillStyle = rgb(c, .9); g.fillRect(lx, Y, bw * n / 74.02 * a, H);
-      text(g, '$' + n.toFixed(2), A.x + A.w, Y + H * .85, big ? 18 : 13, c, a, false, 'right');
+    // the group's P&L
+    const less = ease((u - 6.7) * 2), cost = ease((u - 7.5) * 2), left = ease((u - 8.3) * 2), lx = px + (big ? 24 : 14);
+    [['Added up', full(sum), CREAM, 1], [roomy ? 'Sold to each other' : 'To each other', '(' + full(INTER) + ')', STOP, less], [roomy ? 'Sales of the group' : 'Sales', full(sum - INTER), CREAM, less], ['Costs', '(' + full(COSTS) + ')', CREAM, cost], ['EBITDA', full(sum - INTER - COSTS), GREEN, left]].forEach(([s, n, c, a], k) => {
+      const y = mid + (k - 2) * gap; if (k === 2 || k === 4) { g.fillStyle = rgb(CREAM, .35 * a * out); g.fillRect(lx, y - gap * .55, right - lx, 1); }
+      text(g, s, lx, y + fs * .33, fs, c, (.25 + .75 * a) * out, false, 'left'); text(g, n, right, y + fs * .33, fs + (k === 4 && roomy ? 3 : 0), c, a * out, false, 'right');
+    });
+    // the switch of the next purchase
+    const y = bottom + (big ? 44 : 30), on = ease((u - 10) * 2.5), move = ease((u - 10.3) * .9), W = big ? 42 : 32, H = big ? 24 : 18;
+    g.fillStyle = rgb(CREAM, .22 * out); g.fillRect(A.x, bottom + (big ? 16 : 10), A.w, 1);
+    g.beginPath(); g.roundRect(A.x, y - H * .5, W, H, H / 2); g.fillStyle = rgb(blend([92, 98, 112], [70, 134, 92], on), out); g.fill(); dot(g, mix(A.x + H / 2, A.x + W - H / 2, on), y, H * .36, CREAM, out);
+    text(g, on > .5 ? 'Buying Cool Story Air' : 'Buy Cool Story Air?', A.x + W + 12, y + fs * .33, fs, blend(CREAM, GREEN, on), out, false, 'left');
+    next.forEach(([s, a, b], k) => {
+      const Y = y + (big ? 42 : 30) + k * (big ? 38 : 26), bx = A.x + (roomy ? 230 : big ? 176 : 148), bw = right - bx - (big ? 76 : 56), c = k ? GOLD : GREEN, V = mix(a, b, move), B = big ? 14 : 10, most = 24.5e6;
+      text(g, s, A.x, Y + fs * .33, fs, CREAM, out, false, 'left'); g.fillStyle = rgb(CREAM, .1 * out); g.fillRect(bx, Y - B / 2, bw, B);
+      g.fillStyle = rgb(c, .45 * out); g.fillRect(bx, Y - B / 2, bw * a / most, B); g.fillStyle = rgb(c, out); g.fillRect(bx + bw * a / most, Y - B / 2, bw * (V - a) / most, B);
+      text(g, short(V), right, Y + fs * .35, big ? 18 : 13, c, out, false, 'right');
     });
   };
 }
