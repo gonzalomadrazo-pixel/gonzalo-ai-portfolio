@@ -1,14 +1,16 @@
-// The menu on phones, and one project at a time on the home page.
+// The menu, on phones and with the keyboard, and the steps of the funding diagram.
 document.documentElement.classList.add('js');
-document.querySelectorAll('.menu').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.parentElement.classList.toggle('open'))));
-document.querySelectorAll('.stage').forEach(stage => {
-  const scenes = [...stage.querySelectorAll('[data-item]')], buttons = [...stage.querySelectorAll('[data-show]')];
-  const show = id => { scenes.forEach(s => { s.hidden = s.dataset.item !== id; }); buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.show === id)); };
-  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.show)));
-  show(buttons[0].dataset.show);
+document.querySelectorAll('.menu').forEach(b => {
+  const nav = b.parentElement, set = open => { nav.classList.toggle('open', open); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Close' : 'Menu'; };
+  b.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('.tabs a')) set(false); });
 });
-document.querySelectorAll('.sub [aria-current]').forEach(a => { a.parentElement.scrollLeft = a.offsetLeft - 40; });
-// The funding diagram: moves one step every few seconds while it's on screen, until someone picks a step.
+// Escape closes the list of companies until the pointer leaves it.
+document.querySelectorAll('.has').forEach(h => {
+  h.addEventListener('keydown', e => { if (e.key === 'Escape') { h.classList.add('shut'); h.firstElementChild.focus(); } });
+  ['pointerleave', 'focusout'].forEach(k => h.addEventListener(k, e => { if (!h.contains(e.relatedTarget)) h.classList.remove('shut'); }));
+});
+// The funding diagram moves one step every few seconds while it's on screen, until someone picks a step.
 document.querySelectorAll('.machine').forEach(m => {
   const now = m.querySelector('.now'), steps = [...m.querySelectorAll('[data-step]')].filter(b => b !== m); let at = 0, timer = 0, picked = false;
   const show = n => { at = n; m.dataset.at = n; steps.forEach(b => b.setAttribute('aria-pressed', +b.dataset.step === n)); now.innerHTML = steps[n - 1].innerHTML; };

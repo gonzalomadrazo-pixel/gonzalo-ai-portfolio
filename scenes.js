@@ -21,13 +21,21 @@ const text = (g, s, x, y, size, c, a, serif, align = 'center') => {
   g.font = face(size, serif);
   g.textAlign = align; g.fillStyle = rgb(c, a); g.fillText(s, x, y);
 };
-// where the picture sits: right of the title on a wide scene, above it on a phone
-const area = (w, h) => w > 820 ? { x: w * .43, y: 34, w: Math.min(w * .57 - 56, 940), h: h - 34 - 84, wide: true } : { x: 18, y: 20, w: w - 36, h: h * .57 - 20, wide: false };
+// where the drawing sits: right of the title on a wide scene and above it on a phone. A scene without a title (data-fill) uses all the room it has, except for the line of its button on a phone.
+let fill = false, under = 0;
+const area = (w, h, roomy) => fill ? (w > 820 ? { x: w * .07, y: 32, w: w * .86, h: h - 72, wide: true } : { x: 22, y: 22, w: w - 44, h: h - 44 - under, wide: !!roomy && w > 540 })
+  : w > 820 ? { x: w * .43, y: 34, w: Math.min(w * .57 - 56, 940), h: h - 34 - 84, wide: true } : { x: 18, y: 20, w: w - 36, h: h * .57 - 20, wide: false };
 const lines = (g, s, width, size, serif) => {
   g.font = face(size, serif);
   const out = ['']; s.split(' ').forEach(k => { const n = out.length - 1, next = out[n] ? out[n] + ' ' + k : k; g.measureText(next).width > width ? out.push(k) : out[n] = next; }); return out;
 };
-const block = (g, s, x, y, width, size, c, a, serif) => { const L = lines(g, s, width, size, serif); L.forEach((l, i) => text(g, l, x, y + i * size * 1.22, size, c, a, serif, 'left')); return L.length * size * 1.22; };
+// `even` gives the lines a similar length, so the last one isn't a single word
+const evened = new Map(), evenly = (g, s, width, size, serif) => {
+  g.font = face(size, serif); const k = [s, width | 0, g.measureText(s).width | 0].join('|'); // measured again when the typeface loads
+  if (!evened.has(k)) { let L = lines(g, s, width, size, serif); const n = L.length; for (let w = width - 6; n > 1; w -= 6) { const next = lines(g, s, w, size, serif); if (next.length > n) break; L = next; } evened.set(k, L); }
+  return evened.get(k);
+};
+const block = (g, s, x, y, width, size, c, a, serif, even) => { const L = (even ? evenly : lines)(g, s, width, size, serif); L.forEach((l, i) => text(g, l, x, y + i * size * 1.22, size, c, a, serif, 'left')); return L.length * size * 1.22; };
 const dot = (g, x, y, r, c, a) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = rgb(c, a); g.fill(); };
 const wire = (g, A, B, c, a, width = 1) => { const m = (A[0] + B[0]) / 2; g.beginPath(); g.moveTo(...A); g.bezierCurveTo(m, A[1], m, B[1], ...B); g.strokeStyle = rgb(c, a); g.lineWidth = width; g.stroke(); };
 const along = (A, B, u) => { const m = (A[0] + B[0]) / 2, v = 1 - u; return [v * v * v * A[0] + 3 * v * v * u * m + 3 * v * u * u * m + u * u * u * B[0], v * v * v * A[1] + 3 * v * v * u * A[1] + 3 * v * u * u * B[1] + u * u * u * B[1]]; };
@@ -61,7 +69,7 @@ function spotify() {
     glow(g, a.x + a.w * .3, a.y + a.h * .5, a.h * .8, [30, 120, 66], .24);
     // the review being read
     const qs = big ? 27 : 20; text(g, 'Reading a review', a.x, a.y + 12, big ? 15 : 13, GREEN, 1, false, 'left');
-    block(g, `“${DATA.quotes[i][0]}”`, a.x, a.y + (big ? 46 : 36), a.w, qs, CREAM, show, true);
+    block(g, `“${DATA.quotes[i][0]}”`, a.x, a.y + (big ? 46 : 36), a.w, qs, CREAM, show, true, true);
     // the network, and the subjects as a playlist
     const top = a.y + (big ? 92 : 92), bottom = a.y + a.h - (big ? 66 : 44), lx = a.x + a.w * (big ? .54 : .42), step = (bottom - top) / total.length, rows = total.map((_, k) => [lx, top + step * (k + .5)]);
     const L = [column(9, a.x + 6, top + 6, bottom - 6), column(12, mix(a.x, lx, .36), top, bottom), column(10, mix(a.x, lx, .68), top + 4, bottom - 4), rows];
@@ -110,10 +118,10 @@ function wiki() {
       const size = on ? big ? 21 : 15 : kind ? 13 : big ? 20 : 14, serif = !kind || on > .5; g.font = face(size, serif);
       const e = g.measureText(name).width / 2, X = clamp(x, A.x + e, A.x + A.w - e), Y = y - 6 * f - 6, box = [X - e - 5, Y - size, X + e + 5, Y + 5];
       if (taken.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) return; taken.push(box);
-      g.shadowColor = '#3a0b15'; g.shadowBlur = 9; text(g, name, X, Y, size, on ? [255, 220, 150] : CREAM, see, serif); g.shadowBlur = 0;
+      g.fillStyle = rgb([70, 15, 27], .72 * see); g.beginPath(); g.roundRect(X - e - 4, Y - size * .92, e * 2 + 8, size * 1.24, 3); g.fill(); g.shadowColor = '#3a0b15'; g.shadowBlur = 9; text(g, name, X, Y, size, on ? [255, 220, 150] : CREAM, see, serif); g.shadowBlur = 0;
     });
     const y = A.y + A.h - (big ? 72 : 70); text(g, u < 3.2 ? 'Looking through the notes' : q.on.length ? 'Answer, from the notes that are lit' : 'Answer', A.x, y, big ? 15 : 13, GOLD, u < 1.4 ? 0 : 1, false, 'left');
-    block(g, q.a, A.x, y + (big ? 28 : 21), A.w, big ? 20 : 15.5, CREAM, say);
+    block(g, q.a, A.x, y + (big ? 28 : 21), A.w, big ? 20 : 15.5, CREAM, say, false, true);
   };
 }
 
@@ -190,14 +198,14 @@ void main(){float o=smoothstep(1.,.55,abs(v.y)),f=step(v.x,at);vec3 c=mix(vec3(1
   const stops = [['Start', 0], ...D.aid, ['Finish', D.km]], low = Math.min(...R.map(p => p[2])), high = Math.max(...R.map(p => p[2])), LAP = 110;
   return (g, w, h, t, mx, my) => {
     const big = w > 820, s = clamp((t % LAP - 2) / (LAP - 6)) * (n - 1.001), km = s / (n - 1) * D.km, [E, L] = eye(s, Math.sin(t * .05) * .22 + mx * .9, 0); E[1] = mix(level[s | 0], level[Math.min(n - 1, (s | 0) + 1)], s % 1) - my * 260;
-    const F = unit(sub(L, E)), X = unit(cross(F, [0, 1, 0])), U = cross(X, F), f = 1 / Math.tan(big ? .46 : .56), A = w / h, near = 40, far = 26000, shift = big ? .2 : 0, lift = big ? 0 : .34;
+    const F = unit(sub(L, E)), X = unit(cross(F, [0, 1, 0])), U = cross(X, F), f = 1 / Math.tan(big ? .46 : .56), A = w / h, near = 40, far = 26000, shift = big && !fill ? .2 : 0, lift = big || fill ? 0 : .34;
     const col = [[X[0], U[0], -F[0]], [X[1], U[1], -F[1]], [X[2], U[2], -F[2]], [-dotp(X, E), -dotp(U, E), dotp(F, E)]], a = (far + near) / (near - far), b = 2 * far * near / (near - far);
     const m = new Float32Array(col.flatMap(([x, y, z], i) => [x * f / A - z * shift, y * f - z * lift, z * a + (i === 3 ? b : 0), -z]));
     const put = (x, y, z) => { const q = [0, 1, 2, 3].map(r => m[r] * x + m[4 + r] * y + m[8 + r] * z + m[12 + r]); return [(q[0] / q[3] * .5 + .5) * w, (.5 - q[1] / q[3] * .5) * h, q[3]]; };
     if (draw3) { const hz = put(E[0] + F[0] * 20000, E[1] - 700, E[2] + F[2] * 20000)[1], v = g.createLinearGradient(0, 0, 0, Math.max(40, hz)); v.addColorStop(0, '#7f8f9a'); v.addColorStop(.6, '#c2b7a6'); v.addColorStop(1, rgb(SKY.map(x => x * 255 | 0))); g.fillStyle = v; g.fillRect(0, 0, w, h); draw3(w, h, m, E, s); g.drawImage(cv, 0, 0, w, h); }
     // aid stations and me
     g.shadowColor = '#17120f'; g.shadowBlur = 10;
-    D.aid.forEach(([name, k]) => { const p = at(R, k / D.km * (n - 1)), y = ground(p[0], p[1]), q = put(p[0], y, p[1]), o = put(p[0], y + 170, p[1]), al = clamp((7500 - q[2]) / 2500) * clamp((q[2] - 250) / 300); if (al <= 0 || !draw3) return; g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(o[0], o[1]); g.strokeStyle = rgb(CREAM, al); g.lineWidth = 1.5; g.stroke(); dot(g, q[0], q[1], 4, CREAM, al); text(g, name, o[0], o[1] - 8, big ? 18 : 15, CREAM, al); });
+    D.aid.forEach(([name, k]) => { const p = at(R, k / D.km * (n - 1)), y = ground(p[0], p[1]), q = put(p[0], y, p[1]), o = put(p[0], y + 170, p[1]), al = clamp((7500 - q[2]) / 2500) * clamp((q[2] - 250) / 300); if (al <= 0 || !draw3) return; g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(o[0], o[1]); g.strokeStyle = rgb(CREAM, al); g.lineWidth = 1.5; g.stroke(); dot(g, q[0], q[1], 4, CREAM, al); text(g, name, o[0], o[1] - 8, big ? 18 : 15, CREAM, al * clamp((Math.min(o[0], w - o[0]) - 80) / 30)); });
     const me = at(R, s), M = put(me[0], ground(me[0], me[1]) + 12, me[1]); if (draw3) { dot(g, M[0], M[1], big ? 9 : 7, [255, 255, 255], 1); g.shadowBlur = 0; dot(g, M[0], M[1], big ? 6 : 4.5, [158, 26, 44], 1); }
     g.shadowBlur = 0;
     // the climb profile
@@ -207,7 +215,7 @@ void main(){float o=smoothstep(1.,.55,abs(v.y)),f=step(v.x,at);vec3 c=mix(vec3(1
     const area2 = (to, c, al) => { g.beginPath(); g.moveTo(px(0), Q.y + Q.h); for (let i = 0; i <= to; i += 3) g.lineTo(px(i / (n - 1) * D.km), py(R[i][2])); g.lineTo(px(to / (n - 1) * D.km), Q.y + Q.h); g.closePath(); g.fillStyle = rgb(c, al); g.fill(); };
     area2(n - 1, CREAM, .34); area2(s | 0, CREAM, .95); dot(g, px(km), py(me[2]), 5, [255, 255, 255], 1);
     const next = stops.find(x => x[1] > km + .05) || stops[stops.length - 1], ty = Q.y - 18;
-    text(g, `Km ${Math.round(km)} of ${Math.round(D.km)}`, Q.x, ty, big ? 19 : 16, CREAM, 1, false, 'left'); text(g, `${Math.round(me[2])} m high`, Q.x + Q.w * (big ? .3 : .36), ty, big ? 17 : 15, CREAM, .9, false, 'left'); text(g, `Next: ${next[0]}`, Q.x + Q.w, ty, big ? 17 : 15, CREAM, .9, false, 'right');
+    text(g, `Km ${Math.round(km)} of ${Math.round(D.km)}`, Q.x, ty, big ? 19 : 16, CREAM, 1, false, 'left'); text(g, `${big ? 'Elevation ' : ''}${Math.round(me[2])} m`, Q.x + Q.w * (big ? .3 : .36), ty, big ? 17 : 15, CREAM, .9, false, 'left'); text(g, `Next: ${next[0]}`, Q.x + Q.w, ty, big ? 17 : 15, CREAM, .9, false, 'right');
   };
 }
 
@@ -228,14 +236,14 @@ function golf() {
   const plan = [['Feel it', 'Slow, without a ball', 9.6, 3, 1], ['Groove it', 'Half speed, with a ball', 12.6, 2.4, 1], ['Own it', 'Full speed', 15, 1.8, 1], ['Test it', '4 of the next 5 swings in range', 16.8, 1.3, 5]], END = 24.6;
   const GREEN = [150, 196, 128], passed = [true, true, false, true, true];
   return (g, w, h, t) => {
-    const A = area(w, h), big = A.wide, c = t % END, stage = plan.findLastIndex(x => c >= x[2]), P = plan[stage], reps = P ? (c - P[2]) / P[3] : 0, rep = P ? Math.min(P[4], reps) : 0, q = rep >= (P ? P[4] : 1) ? 1 : rep % 1;
-    // the swing: once while it gets measured, stopped at impact to show the problem, then once per step of the plan
-    const u = P ? q < .72 ? mix(.9, 3.75, q / .72) : mix(5.4, 6.2, (q - .72) / .28) : c < 5.6 ? c : c < 6.4 ? mix(5.4, 6.2, (c - 5.6) / .8) : mix(2.55, 3.02, ease((c - 6.4) / 1.2));
-    const H = big ? A.h : A.h * .62, s = Math.min(H / 2.6, big ? Math.min(A.w * .335, (A.w - 250) * .62) / 1.33 : A.w / 2.3), cx = A.x + (big ? Math.min(A.w * .25, (A.w - 250) * .38) : A.w * .5), cy = A.y + H - s * .97, p = v => [cx + v[0] * s, cy + v[1] * s], now = pose(u), problem = !P && c >= 6.4 ? ease((c - 7) * 2) : 0;
+    const A = area(w, h, true), big = A.wide, c = t % END, stage = plan.findLastIndex(x => c >= x[2]), P = plan[stage], reps = P ? (c - P[2]) / P[3] : 0, rep = P ? Math.min(P[4], reps) : 0, q = rep >= (P ? P[4] : 1) ? 1 : rep % 1;
+    // the swing: once while it gets measured, back to impact to show the problem, then once per step of the plan
+    const u = P ? q < .72 ? mix(.9, 3.75, q / .72) : mix(5.4, 6.2, (q - .72) / .28) : c < 5.2 ? c : c < 5.4 ? mix(5.2, 3.75, (c - 5.2) / .2) : mix(3.75, 3.02, ease((c - 5.4) / 1.3));
+    const H = big ? A.h : A.h * .62, s = Math.min(H / 2.6, big ? Math.min(A.w * .335, (A.w - 250) * .62) / 1.33 : A.w / 2.3), cx = A.x + (big ? Math.min(A.w * .25, (A.w - 250) * .38) : A.w * .5), cy = A.y + H - s * .97, p = v => [cx + v[0] * s, cy + v[1] * s], now = pose(u), problem = P ? 0 : ease((c - 7) * 2);
     glow(g, cx, cy, s * 1.6, [60, 110, 74], .34); g.strokeStyle = rgb(CREAM, .25); g.lineWidth = 1; g.beginPath(); g.moveTo(cx - s * 1.1, cy + s * .97); g.lineTo(cx + s * 1.1, cy + s * .97); g.stroke();
     // the path of the hands, which is what the app follows
-    const n = 90, fade = ease((6.2 - u) * 1.6); let last;
-    if (u > .9 && (P || c < 6.4)) for (let k = 0; k <= n; k++) { const v = mix(.9, Math.min(u, 3.75), k / n), Q = p(pose(v).hands), down = v > 2.55; if (last) { g.beginPath(); g.moveTo(...last); g.lineTo(...Q); g.strokeStyle = rgb(down ? GOLD : CREAM, (down ? .95 : .5) * fade); g.lineWidth = down ? 3 : 1.8; g.stroke(); } last = Q; }
+    const n = 90, fade = ease((P ? 6.2 - u : 7.4 - c) * 1.6); let last;
+    if (u > .9 && fade) for (let k = 0; k <= n; k++) { const v = mix(.9, Math.min(u, 3.75), k / n), Q = p(pose(v).hands), down = v > 2.55; if (last) { g.beginPath(); g.moveTo(...last); g.lineTo(...Q); g.strokeStyle = rgb(down ? GOLD : CREAM, (down ? .95 : .5) * fade); g.lineWidth = down ? 3 : 1.8; g.stroke(); } last = Q; }
     const B = now.body.map(p);
     g.beginPath(); g.moveTo(...p(now.hands)); g.lineTo(...p(now.head)); g.strokeStyle = rgb(CREAM, .4); g.lineWidth = 1.6; g.stroke(); dot(g, ...p(now.head), 3.5, CREAM, .5);
     bones.forEach(([a, b], k) => { g.beginPath(); g.moveTo(...B[a]); g.lineTo(...B[b]); g.strokeStyle = rgb(CREAM, k < 14 ? .8 : .22); g.lineWidth = k < 14 ? 2.6 : 1; g.stroke(); });
@@ -244,7 +252,7 @@ function golf() {
     const f = clamp((u - 3.02) / (P ? .5 : 1.2)), side = P ? .9 : 1; if (stage !== 0 && f < 1) dot(g, ...p([.02 + f * 1.1 * side, .93 - Math.sin(f * 1.7) * .95]), Math.max(2, 4.5 - f * 2.5), [255, 255, 255], 1 - f);
     // beside it, or below it on a phone
     const x = big ? A.x + Math.min(A.w * .585, A.w - 250) : A.x, W = A.x + A.w - x, y0 = big ? A.y + A.h * .1 : A.y + H + 26, out = P ? ease((c - 9.6) * 3) : 0, gone = ease((END - c) * 3);
-    text(g, P || problem ? '' : u < .9 || u > 5.4 ? 'Set-up' : u < 2.3 ? 'Backswing' : u < 2.6 ? 'Top' : u < 3.02 ? 'Downswing' : u < 3.3 ? 'Impact' : 'Finish', big ? cx : A.x, big ? Math.max(A.y + 6, cy - s * 1.36) : A.y + 14, big ? 24 : 19, CREAM, 1, true, big ? 'center' : 'left');
+    text(g, P || problem ? '' : u < .9 ? 'Set-up' : u < 2.3 ? 'Backswing' : u < 2.6 ? 'Top' : u < 3.02 ? 'Downswing' : u < 3.3 ? 'Impact' : 'Finish', big ? cx : A.x, big ? Math.max(A.y + 6, cy - s * 1.36) : A.y + 14, big ? 24 : 19, CREAM, 1, true, big ? 'center' : 'left');
     if (!P) {
       if (big) text(g, 'What it measures', x, y0, 15, GOLD, 1, false, 'left');
       facts.forEach(([name, value, target, when, good], k) => {
@@ -292,7 +300,7 @@ function wall() {
   }
   const climbs = [6, 5, 7, 4].map(k => routes[k]);
   return (g, w, h, t, mx, my) => {
-    const wide = w > 820, a = Math.sin(t * .16) * .26 - .14 + mx * .3, b = -.05 + my * .12, R = Math.max(h * (wide ? .46 : .4), w * .195), cx = w * .5, cy = h * (wide ? .5 : .4);
+    const wide = w > 820, a = Math.sin(t * .16) * .26 - .14 + mx * .3, b = -.05 + my * .12, R = Math.max(h * (wide ? .46 : .4), w * .195), cx = w * .5, cy = h * (wide ? .5 : fill ? .58 : .4);
     const put = p => { const [x, y, z] = turn(p, a, b), f = 4.2 / (4.2 - z); return [cx + x * f * R, cy - y * f * R, z, f]; };
     const q = pts.map(put), lx = Math.sin(t * .35) * 2.2, build = ease(t / 2.2);
     tris.map(v => [v, q[v[0]][2] + q[v[1]][2] + q[v[2]][2]]).sort((m, n) => m[1] - n[1]).forEach(([[i, j, k]]) => {
@@ -323,7 +331,7 @@ function wall() {
     if (last) { g.beginPath(); g.arc(last[0], last[1], 6.5, 0, TAU); g.fillStyle = rgb([255, 255, 255], fade); g.fill(); }
     g.shadowBlur = 0;
     zones.forEach(([name, status, c], i) => {
-      if (!wide && i !== 2) return;
+      if (wide ? !fill && !i : i !== 2) return;
       const x0 = -3.1 + (i + .5) * 1.55; let [x, y] = put([x0, (w > 820 ? [.62, .42, .62, .3][i] : .5), Z(x0, 1) + .25]), al = ease((t - 1.8 - i * .25) / .8);
       g.font = face(15); const line = `${name}: ${status}`, tw = g.measureText(line).width; x = clamp(x, tw / 2 + 38, w - tw / 2 - 26); y = Math.max(y, wide ? 132 : 104);
       g.fillStyle = `rgba(24,18,15,${.86 * al})`; g.beginPath(); g.rect(x - tw / 2 - 26, y - 17, tw + 40, 34); g.fill();
@@ -335,7 +343,7 @@ function wall() {
 /* The areas of the demo take turns: walls, members and payments, suppliers, shifts. */
 function ops() {
   const walls = wall(), T = 10, r = random(4), GREEN = [150, 186, 128], BAD = [226, 92, 80];
-  const views = [['Walls', 'Every wall has a date for its next inspection. If something breaks, it closes until it’s fixed.'], ['Members and payments', 'Every membership gets checked at the door. If it expired, they renew and pay right there.'], ['Suppliers', 'When something runs low, the purchase starts: request, order, delivery and bill.'], ['Shifts', 'Who works each day in each area, and which shifts still need someone.']];
+  const views = [['Walls', 'Every wall has an inspection date. If something breaks, it closes until it’s fixed.'], ['Members and payments', 'Every membership gets checked at the door. If it expired, they renew and pay right there.'], ['Suppliers', 'When something runs low, the system starts the purchase, from the request to the bill.'], ['Shifts', 'Who works each day in each area, and which shifts still need someone.']];
   const label = (g, s, x, y, size, c = CREAM, a = 1, align = 'center') => s.split('\n').forEach((l, i) => text(g, l, x, y + i * size * 1.2, size, c, a, false, align));
   const person = (g, x, y, s, c, a = 1) => { dot(g, x, y - s * .95, s * .48, c, a); g.beginPath(); g.arc(x, y + s * .5, s * .8, Math.PI, 0); g.closePath(); g.fillStyle = rgb(c, a); g.fill(); };
   const check = (g, x, y, s, c, a) => { g.beginPath(); g.moveTo(x - s * .5, y); g.lineTo(x - s * .1, y + s * .4); g.lineTo(x + s * .55, y - s * .45); g.strokeStyle = rgb(c, a); g.lineWidth = s * .22; g.lineCap = 'round'; g.stroke(); g.lineCap = 'butt'; };
@@ -383,7 +391,7 @@ function ops() {
     g.save(); g.globalAlpha = fade;
     if (!k) { walls(g, w, h, u + 2.2 + Math.floor(t / T) * 3, mx, my); const f = g.createLinearGradient(0, 0, 0, big ? 190 : 130); f.addColorStop(0, 'rgba(18,13,10,.94)'); f.addColorStop(.55, 'rgba(18,13,10,.7)'); f.addColorStop(1, 'rgba(18,13,10,0)'); g.fillStyle = f; g.fillRect(0, 0, w, big ? 190 : 130); }
     else { glow(g, A.x + A.w * .5, A.y + A.h * .6, A.h * .8, [120, 84, 48], .3); [members, buying, shifts][k - 1](g, { x: A.x, y: A.y + (big ? 112 : 88), w: A.w, h: A.h - (big ? 112 : 88) }, u, big); }
-    block(g, views[k][1], A.x, A.y + (big ? 48 : 36), A.w, big ? 20 : 15, CREAM, 1);
+    block(g, views[k][1], A.x, A.y + (big ? 48 : 36), A.w, big ? 20 : 15, CREAM, 1, false, true);
     g.restore();
     // which area is showing
     if (big) { let x = A.x; views.forEach(([n], i) => { text(g, n, x, A.y + 8, fs, i === k ? GOLD : SAND, i === k ? 1 : .75, false, 'left'); const W = g.measureText(n).width; if (i === k) { g.fillStyle = rgb(GOLD, .3); g.fillRect(x, A.y + 17, W, 2); g.fillStyle = rgb(GOLD); g.fillRect(x, A.y + 17, W * u / T, 2); } x += W + 28; }); }
@@ -436,22 +444,34 @@ function roll() {
 }
 
 const make = { 'tuck-in': roll, spotify, wiki, 'language-model': words, 'ops-walls': ops, alta, golf };
+// In a card (data-clip) a picture plays the seconds that explain it best, from the first number to the second, and rests on the last one.
+// It goes on while the pointer is over it and rests again at the same point. The third number is how long the whole loop takes.
+const clip = { 'tuck-in': [7.6, 12.8, 17], spotify: [32, 39, 52], wiki: [3, 8, 11], 'language-model': [4.7, 9.4, 11], 'ops-walls': [2.2, 7.2, 40], alta: [16, 21, 110], golf: [3.4, 8.4, 24.6] };
 document.querySelectorAll('.scene').forEach(el => {
-  const top = el.querySelector('canvas'), g = top.getContext('2d'), button = el.querySelector('.pause');
-  let draw, w = 0, h = 0, t = still ? 502.9 : 0, then = 0, seen = false, paused = still, mx = 0, my = 0, tx = 0, ty = 0, frame;
+  const top = el.querySelector('canvas'), g = top.getContext('2d'), button = el.querySelector('.pause'), full = 'fill' in el.dataset, part = 'clip' in el.dataset && clip[el.dataset.scene];
+  let draw, w = 0, h = 0, t = still ? part ? part[1] : 502.9 : part ? part[0] : 0, then = 0, seen = false, paused = still, rest = false, over = false, mx = 0, my = 0, tx = 0, ty = 0, frame;
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  const paint = () => { mx += (tx - mx) * .06; my += (ty - my) * .06; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); draw && w && h && draw(g, w, h, t, mx, my); };
-  const loop = now => { frame = 0; if (!seen || paused) return; t += clamp((now - then) / 1000, 0, .05); then = now; paint(); frame = requestAnimationFrame(loop); };
-  const go = () => { if (!frame && seen && !paused) { then = performance.now(); frame = requestAnimationFrame(loop); } };
-  const label = () => { button.textContent = paused ? 'Play' : 'Pause'; };
+  // a window that is still opening can be a few pixels wide: nothing is drawn until it has room
+  const paint = () => { mx += (tx - mx) * .06; my += (ty - my) * .06; fill = full; under = button ? 42 : 0; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); draw && w > 99 && h > 99 && draw(g, w, h, t, mx, my); };
+  const loop = now => {
+    frame = 0; if (!seen || paused || rest) return; const was = t; t += clamp((now - then) / 1000, 0, .05); then = now;
+    if (part && !over && was % part[2] < part[1] && t % part[2] >= part[1]) rest = true;
+    paint(); if (!rest) frame = requestAnimationFrame(loop);
+  };
+  const go = () => { if (!frame && seen && !paused && !rest) { then = performance.now(); frame = requestAnimationFrame(loop); } };
+  const label = () => { if (button) button.textContent = paused ? 'Play' : 'Pause'; };
   new ResizeObserver(() => {
     w = el.clientWidth; h = el.clientHeight; if (!w) return;
     top.width = w * dpr; top.height = h * dpr;
     if (seen || draw) paint();
   }).observe(el);
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) return; if (!draw) { draw = make[el.dataset.scene](); paint(); } go(); }, { threshold: .05 }).observe(el);
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting; if (!seen) { if (part && !still) { t = part[0]; rest = false; } return; }
+    if (!draw) { draw = make[el.dataset.scene](); paint(); } go();
+  }, { threshold: part ? .35 : .05 }).observe(el);
   el.addEventListener('pointermove', e => { const b = el.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width - .5; ty = (e.clientY - b.top) / b.height - .5; });
-  button.addEventListener('click', () => { paused = !paused; label(); go(); });
+  if (part) { const card = el.closest('.card'); card.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; over = true; rest = false; go(); }); card.addEventListener('pointerleave', () => { over = false; tx = ty = 0; }); }
+  if (button) button.addEventListener('click', () => { paused = !paused; label(); go(); });
   document.fonts && document.fonts.load('20px Site').then(() => draw && paint(), () => {});
   label();
 });
